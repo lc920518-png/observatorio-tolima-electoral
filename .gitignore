@@ -1,0 +1,15 @@
+.Renviron
+.Rproj.user
+.Rhistory
+.RData
+data_oficial/
+MGN-ANM_-SECTORURBANO/
+MMV_TERRITORIALES2019_TOLIMA/
+SHP_CRVEREDAS_2020/
+SHP_DEFHABXMZ_2018/
+SHP_MGN2018_COLOMBIA/
+*.csv
+*.xlsx
+*.txt
+!config/*.csv
+!data_procesada/*.csv

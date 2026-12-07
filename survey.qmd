@@ -1,0 +1,260 @@
+---
+title: "Observatorio Ciudadano - Melgar, Tolima"
+format: html
+echo: false
+warning: false
+server: shiny
+---
+
+```{r}
+#| context: setup
+library(surveydown)
+library(dplyr)
+library(readr)
+
+MUNICIPIO_ACTIVO <- "Melgar"
+territorios <- read_csv("../config/territorios.csv", show_col_types = FALSE) |> filter(municipio == MUNICIPIO_ACTIVO)
+actores <- read_csv("../config/actores_politicos.csv", show_col_types = FALSE) |> filter(municipio == MUNICIPIO_ACTIVO, activo == 1)
+
+candidatos_alcaldia <- actores |> filter(cargo == "Alcaldia") |> slice_sample(prop = 1)
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  if ("geolocation" in navigator) {
+    navigator.geolocation.getCurrentPosition(function(pos) {
+      Shiny.setInputValue("gps_lat", pos.coords.latitude);
+      Shiny.setInputValue("gps_lon", pos.coords.longitude);
+    }, function(err) {
+      Shiny.setInputValue("gps_lat", NA);
+      Shiny.setInputValue("gps_lon", NA);
+    }, { enableHighAccuracy: true, timeout: 8000 });
+  }
+});
+</script>
+<style>
+.card-cand { display: flex; align-items: center; gap: 12px; padding: 4px; }
+.card-cand img { width: 58px; height: 58px; object-fit: cover; border-radius: 50%; border: 2px solid #ccc; }
+</style>
+    
+    sd_question(
+  id = "P01_vota_municipio", type = "mc",
+  label = paste0("1. ¿Tiene usted su cédula inscrita para votar en ", MUNICIPIO_ACTIVO, "?"),
+  option = c("Sí, voto aquí" = "1", "No voto en este municipio" = "2")
+)
+sd_question(
+  id = "P02_sector_residencia", type = "select",
+  label = "2. ¿En qué barrio o vereda vive usted actualmente?",
+  option = setNames(territorios$barrio_vereda, territorios$barrio_vereda)
+)
+puestos_unicos <- unique(territorios$puesto_votacion)
+sd_question(
+  id = "P03_puesto_votacion", type = "select",
+  label = "3. ¿En cuál puesto de votación sufraga habitualmente?",
+  option = c(setNames(puestos_unicos, puestos_unicos), "Otro / No recuerda" = "otro")
+)
+sd_next(next_page = "pag_politica")
+
+sd_question(
+  id = "P04_rumbo_municipio", type = "mc",
+  label = paste0("4. En general, ¿cree que ", MUNICIPIO_ACTIVO, " va por buen camino o mal camino?"),
+  option = c("Buen camino" = "1", "Mal camino" = "2", "NS/NR" = "99")
+)
+sd_question(
+  id = "P06_continuidad_cambio", type = "mc",
+  label = "5. ¿Cree que el próximo alcalde debe continuar la línea actual o dar un cambio de rumbo?",
+  option = c("Continuar línea actual" = "1", "Ajustes menores" = "2", "Cambio total de rumbo" = "3", "NS/NR" = "99")
+)
+
+opciones_cand <- setNames(
+  candidatos_alcaldia$id_actor,
+  paste0("<div class='card-cand'><img src='../www/", candidatos_alcaldia$archivo_foto, "'><span><b>", candidatos_alcaldia$nombre_mostrar, "</b></span></div>")
+)
+sd_question(
+  id = "P08_intencion_voto", type = "mc",
+  label = "6. Si las elecciones a la Alcaldía fueran este domingo, ¿por cuál votaría?",
+  option = c(opciones_cand, "Voto en blanco" = "90", "Ninguno" = "91", "Aún no decide" = "99")
+)
+sd_next(next_page = "pag_gestion")
+
+sd_question(
+  id = "P10_gestion_alcalde", type = "mc_buttons",
+  label = "7. De 1 a 5 (1=Muy Mala, 5=Muy Buena), ¿cómo califica la gestión del actual Alcalde?",
+  option = c("1" = "1", "2" = "2", "3" = "3", "4" = "4", "5" = "5", "NS/NR" = "99")
+)
+sd_question(
+  id = "P12_imagen_concejo", type = "mc",
+  label = "8. ¿Qué imagen tiene del trabajo actual del Concejo Municipal?",
+  option = c("Favorable" = "1", "Desfavorable" = "2", "No sabe qué hace el Concejo" = "99")
+)
+concejales <- actores |> filter(cargo == "Concejo")
+sd_question(
+  id = "P13_recordacion_concejal", type = "select",
+  label = "9. ¿Recuerda algún concejal actual que haya trabajado por su barrio o vereda?",
+  option = c("Ninguno / No recuerda" = "0", setNames(concejales$id_actor, concejales$nombre_mostrar))
+)
+sd_next(next_page = "pag_nbi")
+
+sd_question(
+  id = "P14_nbi_vivienda", type = "mc",
+  label = "10. Material predominante de pisos y paredes de su vivienda:",
+  option = c("Baldosa/cemento y bloque/ladrillo" = "0", "Pisos en tierra o paredes en tabla/zinc" = "1")
+)
+sd_question(
+  id = "P15_nbi_servicios", type = "mc_multiple",
+  label = "11. Servicios con los que cuenta su vivienda:",
+  option = c("Acueducto" = "acueducto", "Alcantarillado/pozo séptico" = "alcantarillado", "Energía" = "energia", "Basuras" = "basuras")
+)
+sd_question(id = "P16A_personas", type = "numeric", label = "12. ¿Cuántas personas viven en este hogar?")
+sd_question(id = "P16B_cuartos", type = "numeric", label = "13. ¿Cuántos cuartos usan para dormir?")
+sd_question(id = "P18A_ocupados", type = "numeric", label = "14. ¿Cuántas personas del hogar trabajan?")
+sd_question(
+  id = "P18B_educacion_jefe", type = "mc",
+  label = "15. Nivel educativo máximo del jefe(a) de hogar:",
+  option = c("Ninguno o primaria incompleta" = "1", "Primaria completa o bachillerato" = "2", "Técnico o universitario" = "3")
+)
+sd_question(
+  id = "P17_nbi_inasistencia", type = "mc",
+  label = "16. ¿Hay niños entre 6 y 12 años en el hogar que NO asistan al colegio?",
+  option = c("No" = "0", "Sí" = "1")
+)
+sd_question(id = "P19_sexo", type = "mc", label = "17. Sexo:", option = c("Hombre" = "1", "Mujer" = "2"))
+sd_question(id = "P20_edad", type = "numeric", label = "18. Edad cumplida:")
+sd_submit(label = "Finalizar y Enviar")
+
+#| context: server
+sd_skip_if(input$P01_vota_municipio == "2" ~ "pag_fin_no_vota")
+sd_store_value(input$gps_lat, "gps_lat")
+sd_store_value(input$gps_lon, "gps_lon")
+observe({
+  q <- parseQueryString(session$clientData$url_search)
+  sd_store_value(ifelse(is.null(q$enc), "web_organico", q$enc), "id_encuestador")
+})
+
+# Si aún no hay credenciales de Supabase, guarda localmente en CSV para pruebas
+if (Sys.getenv("SUPABASE_HOST") == "") {
+  db <- sd_database(ignore = TRUE)
+} else {
+  db <- sd_database(
+    host = Sys.getenv("SUPABASE_HOST"), dbname = "postgres", port = "5432",
+    user = "postgres", password = Sys.getenv("SUPABASE_PASS"), table = "respuestas_tolima"
+  )
+}
+sd_server(db = db)
+sd_question(
+  id = "P04_rumbo_municipio", type = "mc",
+  label = paste0("4. En general, ¿cree que ", MUNICIPIO_ACTIVO, " va por buen camino o mal camino?"),
+  option = c("Buen camino" = "1", "Mal camino" = "2", "NS/NR" = "99")
+)
+sd_question(
+  id = "P06_continuidad_cambio", type = "mc",
+  label = "5. ¿Cree que el próximo alcalde debe continuar la línea actual o dar un cambio de rumbo?",
+  option = c("Continuar línea actual" = "1", "Ajustes menores" = "2", "Cambio total de rumbo" = "3", "NS/NR" = "99")
+)
+
+opciones_cand <- setNames(
+  candidatos_alcaldia$id_actor,
+  paste0("<div class='card-cand'><img src='../www/", candidatos_alcaldia$archivo_foto, "'><span><b>", candidatos_alcaldia$nombre_mostrar, "</b></span></div>")
+)
+sd_question(
+  id = "P08_intencion_voto", type = "mc",
+  label = "6. Si las elecciones a la Alcaldía fueran este domingo, ¿por cuál votaría?",
+  option = c(opciones_cand, "Voto en blanco" = "90", "Ninguno" = "91", "Aún no decide" = "99")
+)
+sd_next(next_page = "pag_gestion")
+
+sd_question(
+  id = "P10_gestion_alcalde", type = "mc_buttons",
+  label = "7. De 1 a 5 (1=Muy Mala, 5=Muy Buena), ¿cómo califica la gestión del actual Alcalde?",
+  option = c("1" = "1", "2" = "2", "3" = "3", "4" = "4", "5" = "5", "NS/NR" = "99")
+)
+sd_question(
+  id = "P12_imagen_concejo", type = "mc",
+  label = "8. ¿Qué imagen tiene del trabajo actual del Concejo Municipal?",
+  option = c("Favorable" = "1", "Desfavorable" = "2", "No sabe qué hace el Concejo" = "99")
+)
+concejales <- actores |> filter(cargo == "Concejo")
+sd_question(
+  id = "P13_recordacion_concejal", type = "select",
+  label = "9. ¿Recuerda algún concejal actual que haya trabajado por su barrio o vereda?",
+  option = c("Ninguno / No recuerda" = "0", setNames(concejales$id_actor, concejales$nombre_mostrar))
+)
+sd_next(next_page = "pag_nbi")
+sd_question(
+  id = "P10_gestion_alcalde", type = "mc_buttons",
+  label = "7. De 1 a 5 (1=Muy Mala, 5=Muy Buena), ¿cómo califica la gestión del actual Alcalde?",
+  option = c("1" = "1", "2" = "2", "3" = "3", "4" = "4", "5" = "5", "NS/NR" = "99")
+)
+sd_question(
+  id = "P12_imagen_concejo", type = "mc",
+  label = "8. ¿Qué imagen tiene del trabajo actual del Concejo Municipal?",
+  option = c("Favorable" = "1", "Desfavorable" = "2", "No sabe qué hace el Concejo" = "99")
+)
+concejales <- actores |> filter(cargo == "Concejo")
+sd_question(
+  id = "P13_recordacion_concejal", type = "select",
+  label = "9. ¿Recuerda algún concejal actual que haya trabajado por su barrio o vereda?",
+  option = c("Ninguno / No recuerda" = "0", setNames(concejales$id_actor, concejales$nombre_mostrar))
+)
+sd_next(next_page = "pag_nbi")
+:::
+
+::: {#pag_nbi .sd-page}
+
+Condiciones de Vivienda y Hogar (DANE)
+Fragmento de código
+sd_question(
+  id = "P14_nbi_vivienda", type = "mc",
+  label = "10. Material predominante de pisos y paredes de su vivienda:",
+  option = c("Baldosa/cemento y bloque/ladrillo" = "0", "Pisos en tierra o paredes en tabla/zinc" = "1")
+)
+sd_question(
+  id = "P15_nbi_servicios", type = "mc_multiple",
+  label = "11. Servicios con los que cuenta su vivienda:",
+  option = c("Acueducto" = "acueducto", "Alcantarillado/pozo séptico" = "alcantarillado", "Energía" = "energia", "Basuras" = "basuras")
+)
+sd_question(id = "P16A_personas", type = "numeric", label = "12. ¿Cuántas personas viven en este hogar?")
+sd_question(id = "P16B_cuartos", type = "numeric", label = "13. ¿Cuántos cuartos usan para dormir?")
+sd_question(id = "P18A_ocupados", type = "numeric", label = "14. ¿Cuántas personas del hogar trabajan?")
+sd_question(
+  id = "P18B_educacion_jefe", type = "mc",
+  label = "15. Nivel educativo máximo del jefe(a) de hogar:",
+  option = c("Ninguno o primaria incompleta" = "1", "Primaria completa o bachillerato" = "2", "Técnico o universitario" = "3")
+)
+sd_question(
+  id = "P17_nbi_inasistencia", type = "mc",
+  label = "16. ¿Hay niños entre 6 y 12 años en el hogar que NO asistan al colegio?",
+  option = c("No" = "0", "Sí" = "1")
+)
+sd_question(id = "P19_sexo", type = "mc", label = "17. Sexo:", option = c("Hombre" = "1", "Mujer" = "2"))
+sd_question(id = "P20_edad", type = "numeric", label = "18. Edad cumplida:")
+sd_submit(label = "Finalizar y Enviar")
+:::
+
+::: {#pag_fin_no_vota .sd-page}
+
+Muchas gracias por su tiempo
+Este estudio aplica únicamente para ciudadanos inscritos para votar en el municipio.
+:::
+
+Fragmento de código
+#| context: server
+sd_skip_if(input$P01_vota_municipio == "2" ~ "pag_fin_no_vota")
+sd_store_value(input$gps_lat, "gps_lat")
+sd_store_value(input$gps_lon, "gps_lon")
+observe({
+  q <- parseQueryString(session$clientData$url_search)
+  sd_store_value(ifelse(is.null(q$enc), "web_organico", q$enc), "id_encuestador")
+})
+
+# Si aún no hay credenciales de Supabase, guarda localmente en CSV para pruebas
+if (Sys.getenv("SUPABASE_HOST") == "") {
+  db <- sd_database(ignore = TRUE)
+} else {
+  db <- sd_database(
+    host = Sys.getenv("SUPABASE_HOST"), dbname = "postgres", port = "5432",
+    user = "postgres", password = Sys.getenv("SUPABASE_PASS"), table = "respuestas_tolima"
+  )
+}
+sd_server(db = db)
+
+
