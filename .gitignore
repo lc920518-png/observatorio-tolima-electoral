@@ -13,3 +13,4 @@ SHP_MGN2018_COLOMBIA/
 *.txt
 !config/*.csv
 !data_procesada/*.csv
+test_debug.R
