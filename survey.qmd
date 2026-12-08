@@ -83,8 +83,13 @@ sd_question(id = "P18B_educacion_jefe", type = "mc", label = "15. Nivel educativ
 sd_question(id = "P17_nbi_inasistencia", type = "mc", label = "16. ¿Hay niños entre 6 y 12 años en el hogar que NO asistan al colegio?", option = c("No" = "0", "Sí" = "1"))
 sd_question(id = "P19_sexo", type = "mc", label = "17. Sexo:", option = c("Hombre" = "1", "Mujer" = "2"))
 sd_question(id = "P20_edad", type = "numeric", label = "18. Edad cumplida:")
-sd_submit(label = "Finalizar y Enviar")
+sd_next(next_page = "pag_fin", label = "Finalizar y Enviar")
 ```
+:::
+
+::: {#pag_fin .sd-page}
+### ¡Encuesta finalizada!
+Sus respuestas han sido registradas correctamente. Muchas gracias por participar en el Observatorio Ciudadano de Melgar.
 :::
 
 ::: {#pag_fin_no_vota .sd-page}
