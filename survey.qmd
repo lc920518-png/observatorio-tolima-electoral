@@ -100,9 +100,34 @@ Este estudio aplica únicamente para ciudadanos inscritos para votar en el munic
 ```{r}
 #| context: server
 sd_skip_if(input$P01_vota_municipio == "2" ~ "pag_fin_no_vota")
-sd_store_value(input$gps_lat, "gps_lat")
-sd_store_value(input$gps_lon, "gps_lon")
-observe({ q <- parseQueryString(session$clientData$url_search); sd_store_value(ifelse(is.null(q$enc), "web_organico", q$enc), "id_encuestador") })
-db <- if (Sys.getenv("SUPABASE_HOST") == "") { sd_database(ignore = TRUE) } else { sd_database(host = Sys.getenv("SUPABASE_HOST"), dbname = "postgres", port = "5432", user = Sys.getenv("SUPABASE_USER", unset = "postgres.etotzfwjpuwacrgpcmya"), password = Sys.getenv("SUPABASE_PASS"), table = "respuestas_tolima") }
+
+observe({
+  if (!is.null(input$gps_lat)) sd_store_value(input$gps_lat, "gps_lat")
+  if (!is.null(input$gps_lon)) sd_store_value(input$gps_lon, "gps_lon")
+})
+
+observe({
+  q <- parseQueryString(session$clientData$url_search)
+  sd_store_value(ifelse(is.null(q$enc), "web_organico", q$enc), "id_encuestador")
+})
+
+db <- tryCatch({
+  if (Sys.getenv("SUPABASE_HOST") == "") {
+    sd_database(ignore = TRUE)
+  } else {
+    sd_database(
+      host = Sys.getenv("SUPABASE_HOST"),
+      dbname = "postgres",
+      port = "5432",
+      user = Sys.getenv("SUPABASE_USER", unset = "postgres.etotzfwjpuwacrgpcmya"),
+      password = Sys.getenv("SUPABASE_PASS"),
+      table = "respuestas_tolima"
+    )
+  }
+}, error = function(e) {
+  message("ERROR CONEXION SUPABASE: ", conditionMessage(e))
+  sd_database(ignore = TRUE)
+})
+
 sd_server(db = db)
 ```
