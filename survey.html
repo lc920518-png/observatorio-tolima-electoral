@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Observatorio Ciudadano - Melgar, Tolima</title>
+<title>survey</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -41,35 +41,6 @@ ul.task-list li input[type="checkbox"] {
 <link href="survey_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="survey_files/libs/bootstrap/bootstrap-215b371544c282197b31c8aa00ce3677.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
-
-<script type="text/javascript">
-const typesetMath = (el) => {
-  if (window.MathJax) {
-    // MathJax Typeset
-    window.MathJax.typeset([el]);
-  } else if (window.katex) {
-    // KaTeX Render
-    var mathElements = el.getElementsByClassName("math");
-    var macros = [];
-    for (var i = 0; i < mathElements.length; i++) {
-      var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
-        window.katex.render(texText.data, mathElements[i], {
-          displayMode: mathElements[i].classList.contains('display'),
-          throwOnError: false,
-          macros: macros,
-          fleqn: false
-        });
-      }
-    }
-  }
-}
-window.Quarto = {
-  typesetMath
-};
-</script>
 
 </head>
 
@@ -79,136 +50,13 @@ window.Quarto = {
 
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default">
-<div class="quarto-title">
-<h1 class="title">Observatorio Ciudadano - Melgar, Tolima</h1>
-</div>
 
 
 
-<div class="quarto-title-meta">
+<p>codigo_qmd &lt;- c( ‘—’, ‘title: “Observatorio Ciudadano - Melgar, Tolima”’, ‘format: html’, ‘echo: false’, ‘warning: false’, ‘server: shiny’, ‘—’, ’‘,’<code>{r}',   '#| context: setup',   'library(surveydown)',   'library(dplyr)',   'library(readr)',   '',   'MUNICIPIO_ACTIVO &lt;- "Melgar"',   '',   'territorios &lt;- read_csv("config/territorios.csv", show_col_types = FALSE) |&gt;',   '  filter(municipio == MUNICIPIO_ACTIVO)',   '',   'actores &lt;- read_csv("config/actores_politicos.csv", show_col_types = FALSE) |&gt;',   '  filter(municipio == MUNICIPIO_ACTIVO, activo == 1)',   '',   'candidatos_alcaldia &lt;- actores |&gt;',   '  filter(cargo == "Alcaldia") |&gt;',   '  slice_sample(prop = 1)',   '</code>‘,’‘,’<code>{=html}',   '&lt;script&gt;',   'document.addEventListener("DOMContentLoaded", function() {',   '  if ("geolocation" in navigator) {',   '    navigator.geolocation.getCurrentPosition(function(pos) {',   '      Shiny.setInputValue("gps_lat", pos.coords.latitude);',   '      Shiny.setInputValue("gps_lon", pos.coords.longitude);',   '    }, function(err) {',   '      Shiny.setInputValue("gps_lat", NA);',   '      Shiny.setInputValue("gps_lon", NA);',   '    }, { enableHighAccuracy: true, timeout: 8000 });',   '  }',   '});',   '&lt;/script&gt;',   '',   '&lt;style&gt;',   '.card-cand { display: flex; align-items: center; gap: 12px; padding: 4px; }',   '.card-cand img { width: 58px; height: 58px; object-fit: cover; border-radius: 50%; border: 2px solid #ccc; }',   '&lt;/style&gt;',   '</code>‘,’‘,’::: {#pag_filtro .sd-page}‘,’### Ubicación y Registro Electoral’, ’‘,’<code>{r}',   'sd_question(',   '  id = "P01_vota_municipio",',   '  type = "mc",',   '  label = paste0("1. ¿Tiene usted su cédula inscrita para votar en ", MUNICIPIO_ACTIVO, "?"),',   '  option = c("Sí, voto aquí" = "1", "No voto en este municipio" = "2")',   ')',   '',   'sd_question(',   '  id = "P02_sector_residencia",',   '  type = "select",',   '  label = "2. ¿En qué barrio o vereda vive usted actualmente?",',   '  option = setNames(territorios$barrio_vereda, territorios$barrio_vereda)',   ')',   '',   'puestos_unicos &lt;- unique(territorios$puesto_votacion)',   '',   'sd_question(',   '  id = "P03_puesto_votacion",',   '  type = "select",',   '  label = "3. ¿En cuál puesto de votación sufraga habitualmente?",',   '  option = c(setNames(puestos_unicos, puestos_unicos), "Otro / No recuerda" = "otro")',   ')',   '',   'sd_next(next_page = "pag_politica")',   '</code>‘,’:::‘,’‘,’::: {#pag_politica .sd-page}‘,’### Percepción Política e Intención de Voto’, ’‘,’<code>{r}',   'sd_question(',   '  id = "P04_rumbo_municipio",',   '  type = "mc",',   '  label = paste0("4. En general, ¿cree que ", MUNICIPIO_ACTIVO, " va por buen camino o mal camino?"),',   '  option = c("Buen camino" = "1", "Mal camino" = "2", "NS/NR" = "99")',   ')',   '',   'sd_question(',   '  id = "P06_continuidad_cambio",',   '  type = "mc",',   '  label = "5. ¿Cree que el próximo alcalde debe continuar la línea actual o dar un cambio de rumbo?",',   '  option = c(',   '    "Continuar línea actual" = "1",',   '    "Ajustes menores" = "2",',   '    "Cambio total de rumbo" = "3",',   '    "NS/NR" = "99"',   '  )',   ')',   '',   'opciones_cand &lt;- setNames(',   '  candidatos_alcaldia$id_actor,',   '  paste0(',   '    "&lt;div class=\'card-cand\'&gt;&lt;img src=\'www/",',   '    candidatos_alcaldia$archivo_foto,',   '    "\'&gt;&lt;b&gt;",',   '    candidatos_alcaldia$nombre_mostrar,',   '    "&lt;/b&gt;&lt;/div&gt;"',   '  )',   ')',   '',   'sd_question(',   '  id = "P08_intencion_voto",',   '  type = "mc",',   '  label = "6. Si las elecciones a la Alcaldía fueran este domingo, ¿por cuál votaría?",',   '  option = c(opciones_cand, "Voto en blanco" = "90", "Ninguno" = "91", "Aún no decide" = "99")',   ')',   '',   'sd_next(next_page = "pag_gestion")',   '</code>‘,’:::‘,’‘,’::: {#pag_gestion .sd-page}‘,’### Evaluación de Gestión Pública’, ’‘,’<code>{r}',   'sd_question(',   '  id = "P10_gestion_alcalde",',   '  type = "mc_buttons",',   '  label = "7. De 1 a 5 (1=Muy Mala, 5=Muy Buena), ¿cómo califica la gestión del actual Alcalde?",',   '  option = c("1" = "1", "2" = "2", "3" = "3", "4" = "4", "5" = "5", "NS/NR" = "99")',   ')',   '',   'sd_question(',   '  id = "P12_imagen_concejo",',   '  type = "mc",',   '  label = "8. ¿Qué imagen tiene del trabajo actual del Concejo Municipal?",',   '  option = c("Favorable" = "1", "Desfavorable" = "2", "No sabe qué hace el Concejo" = "99")',   ')',   '',   'concejales &lt;- actores |&gt; filter(cargo == "Concejo")',   '',   'sd_question(',   '  id = "P13_recordacion_concejal",',   '  type = "select",',   '  label = "9. ¿Recuerda algún concejal actual que haya trabajado por su barrio o vereda?",',   '  option = c("Ninguno / No recuerda" = "0", setNames(concejales$id_actor, concejales$nombre_mostrar))',   ')',   '',   'sd_next(next_page = "pag_nbi")',   '</code>‘,’:::‘,’‘,’::: {#pag_nbi .sd-page}‘,’### Condiciones de Vivienda y Hogar (DANE)‘,’‘,’<code>{r}',   'sd_question(',   '  id = "P14_nbi_vivienda",',   '  type = "mc",',   '  label = "10. Material predominante de pisos y paredes de su vivienda:",',   '  option = c(',   '    "Baldosa/cemento y bloque/ladrillo" = "0",',   '    "Pisos en tierra o paredes en tabla/zinc" = "1"',   '  )',   ')',   '',   'sd_question(',   '  id = "P15_nbi_servicios",',   '  type = "mc_multiple",',   '  label = "11. Servicios con los que cuenta su vivienda:",',   '  option = c(',   '    "Acueducto" = "acueducto",',   '    "Alcantarillado/pozo séptico" = "alcantarillado",',   '    "Energía" = "energia",',   '    "Basuras" = "basuras"',   '  )',   ')',   '',   'sd_question(id = "P16A_personas", type = "numeric", label = "12. ¿Cuántas personas viven en este hogar?")',   'sd_question(id = "P16B_cuartos", type = "numeric", label = "13. ¿Cuántos cuartos usan para dormir?")',   'sd_question(id = "P18A_ocupados", type = "numeric", label = "14. ¿Cuántas personas del hogar trabajan?")',   '',   'sd_question(',   '  id = "P18B_educacion_jefe",',   '  type = "mc",',   '  label = "15. Nivel educativo máximo del jefe(a) de hogar:",',   '  option = c(',   '    "Ninguno o primaria incompleta" = "1",',   '    "Primaria completa o bachillerato" = "2",',   '    "Técnico o universitario" = "3"',   '  )',   ')',   '',   'sd_question(',   '  id = "P17_nbi_inasistencia",',   '  type = "mc",',   '  label = "16. ¿Hay niños entre 6 y 12 años en el hogar que NO asistan al colegio?",',   '  option = c("No" = "0", "Sí" = "1")',   ')',   '',   'sd_question(id = "P19_sexo", type = "mc", label = "17. Sexo:", option = c("Hombre" = "1", "Mujer" = "2"))',   'sd_question(id = "P20_edad", type = "numeric", label = "18. Edad cumplida:")',   '',   'sd_submit(label = "Finalizar y Enviar")',   '</code>‘,’:::‘,’‘,’::: {#pag_fin_no_vota .sd-page}‘,’### Muchas gracias por su tiempo’, ’‘, ’Este estudio aplica únicamente para ciudadanos inscritos para votar en el municipio.’, ‘:::’, ’‘,’<code>{r}',   '#| context: server',   'sd_skip_if(input$P01_vota_municipio == "2" ~ "pag_fin_no_vota")',   'sd_store_value(input$gps_lat, "gps_lat")',   'sd_store_value(input$gps_lon, "gps_lon")',   '',   'observe({',   '  q &lt;- parseQueryString(session$clientData$url_search)',   '  sd_store_value(ifelse(is.null(q$enc), "web_organico", q$enc), "id_encuestador")',   '})',   '',   'db &lt;- if (Sys.getenv("SUPABASE_HOST") == "") {',   '  sd_database(ignore = TRUE)',   '} else {',   '  sd_database(',   '    host = Sys.getenv("SUPABASE_HOST"),',   '    dbname = "postgres",',   '    port = "5432",',   '    user = Sys.getenv("SUPABASE_USER", unset = "postgres.etotzfwjpuwacrgpcmya"),',   '    password = Sys.getenv("SUPABASE_PASS"),',   '    table = "respuestas_tolima"',   '  )',   '}',   '',   'sd_server(db = db)',   '</code>’ )</p>
+<p>writeLines(codigo_qmd, “survey.qmd”, useBytes = TRUE)</p>
 
-    
-  
-    
-  </div>
-  
-
-
-</header>
-
-
-<p>#| context: setup library(surveydown) library(dplyr) library(readr)</p>
-<p>MUNICIPIO_ACTIVO &lt;- “Melgar” territorios &lt;- read_csv(“../config/territorios.csv”, show_col_types = FALSE) |&gt; filter(municipio == MUNICIPIO_ACTIVO) actores &lt;- read_csv(“../config/actores_politicos.csv”, show_col_types = FALSE) |&gt; filter(municipio == MUNICIPIO_ACTIVO, activo == 1)</p>
-<p>candidatos_alcaldia &lt;- actores |&gt; filter(cargo == “Alcaldia”) |&gt; slice_sample(prop = 1)</p>
-<script>
-document.addEventListener("DOMContentLoaded", function() {
-  if ("geolocation" in navigator) {
-    navigator.geolocation.getCurrentPosition(function(pos) {
-      Shiny.setInputValue("gps_lat", pos.coords.latitude);
-      Shiny.setInputValue("gps_lon", pos.coords.longitude);
-    }, function(err) {
-      Shiny.setInputValue("gps_lat", NA);
-      Shiny.setInputValue("gps_lon", NA);
-    }, { enableHighAccuracy: true, timeout: 8000 });
-  }
-});
-</script>
-<style>
-.card-cand { display: flex; align-items: center; gap: 12px; padding: 4px; }
-.card-cand img { width: 58px; height: 58px; object-fit: cover; border-radius: 50%; border: 2px solid #ccc; }
-</style>
-<pre><code>sd_question(</code></pre>
-<p>id = “P01_vota_municipio”, type = “mc”, label = paste0(“1. ¿Tiene usted su cédula inscrita para votar en”, MUNICIPIO_ACTIVO, “?”), option = c(“Sí, voto aquí” = “1”, “No voto en este municipio” = “2”) ) sd_question( id = “P02_sector_residencia”, type = “select”, label = “2. ¿En qué barrio o vereda vive usted actualmente?”, option = setNames(territorios<span class="math inline">\(barrio_vereda, territorios\)</span>barrio_vereda) ) puestos_unicos &lt;- unique(territorios$puesto_votacion) sd_question( id = “P03_puesto_votacion”, type = “select”, label = “3. ¿En cuál puesto de votación sufraga habitualmente?”, option = c(setNames(puestos_unicos, puestos_unicos), “Otro / No recuerda” = “otro”) ) sd_next(next_page = “pag_politica”)</p>
-<p>sd_question( id = “P04_rumbo_municipio”, type = “mc”, label = paste0(“4. En general, ¿cree que”, MUNICIPIO_ACTIVO, ” va por buen camino o mal camino?“), option = c(”Buen camino” = “1”, “Mal camino” = “2”, “NS/NR” = “99”) ) sd_question( id = “P06_continuidad_cambio”, type = “mc”, label = “5. ¿Cree que el próximo alcalde debe continuar la línea actual o dar un cambio de rumbo?”, option = c(“Continuar línea actual” = “1”, “Ajustes menores” = “2”, “Cambio total de rumbo” = “3”, “NS/NR” = “99”) )</p>
-opciones_cand &lt;- setNames( candidatos_alcaldia<span class="math inline">\(id_actor,
-  paste0("&lt;div class='card-cand'&gt;&lt;img src='../www/", candidatos_alcaldia\)</span>archivo_foto, “’&gt;<span><b>“, candidatos_alcaldia$nombre_mostrar,”</b></span>
-</main></div>
-<p>“) ) sd_question( id =”P08_intencion_voto”, type = “mc”, label = “6. Si las elecciones a la Alcaldía fueran este domingo, ¿por cuál votaría?”, option = c(opciones_cand, “Voto en blanco” = “90”, “Ninguno” = “91”, “Aún no decide” = “99”) ) sd_next(next_page = “pag_gestion”)</p>
-<p>sd_question( id = “P10_gestion_alcalde”, type = “mc_buttons”, label = “7. De 1 a 5 (1=Muy Mala, 5=Muy Buena), ¿cómo califica la gestión del actual Alcalde?”, option = c(“1” = “1”, “2” = “2”, “3” = “3”, “4” = “4”, “5” = “5”, “NS/NR” = “99”) ) sd_question( id = “P12_imagen_concejo”, type = “mc”, label = “8. ¿Qué imagen tiene del trabajo actual del Concejo Municipal?”, option = c(“Favorable” = “1”, “Desfavorable” = “2”, “No sabe qué hace el Concejo” = “99”) ) concejales &lt;- actores |&gt; filter(cargo == “Concejo”) sd_question( id = “P13_recordacion_concejal”, type = “select”, label = “9. ¿Recuerda algún concejal actual que haya trabajado por su barrio o vereda?”, option = c(“Ninguno / No recuerda” = “0”, setNames(concejales<span class="math inline">\(id_actor, concejales\)</span>nombre_mostrar)) ) sd_next(next_page = “pag_nbi”)</p>
-<p>sd_question( id = “P14_nbi_vivienda”, type = “mc”, label = “10. Material predominante de pisos y paredes de su vivienda:”, option = c(“Baldosa/cemento y bloque/ladrillo” = “0”, “Pisos en tierra o paredes en tabla/zinc” = “1”) ) sd_question( id = “P15_nbi_servicios”, type = “mc_multiple”, label = “11. Servicios con los que cuenta su vivienda:”, option = c(“Acueducto” = “acueducto”, “Alcantarillado/pozo séptico” = “alcantarillado”, “Energía” = “energia”, “Basuras” = “basuras”) ) sd_question(id = “P16A_personas”, type = “numeric”, label = “12. ¿Cuántas personas viven en este hogar?”) sd_question(id = “P16B_cuartos”, type = “numeric”, label = “13. ¿Cuántos cuartos usan para dormir?”) sd_question(id = “P18A_ocupados”, type = “numeric”, label = “14. ¿Cuántas personas del hogar trabajan?”) sd_question( id = “P18B_educacion_jefe”, type = “mc”, label = “15. Nivel educativo máximo del jefe(a) de hogar:”, option = c(“Ninguno o primaria incompleta” = “1”, “Primaria completa o bachillerato” = “2”, “Técnico o universitario” = “3”) ) sd_question( id = “P17_nbi_inasistencia”, type = “mc”, label = “16. ¿Hay niños entre 6 y 12 años en el hogar que NO asistan al colegio?”, option = c(“No” = “0”, “Sí” = “1”) ) sd_question(id = “P19_sexo”, type = “mc”, label = “17. Sexo:”, option = c(“Hombre” = “1”, “Mujer” = “2”)) sd_question(id = “P20_edad”, type = “numeric”, label = “18. Edad cumplida:”) sd_submit(label = “Finalizar y Enviar”)</p>
-<p>#| context: server sd_skip_if(input<span class="math inline">\(P01_vota_municipio == "2" ~ "pag_fin_no_vota")
-sd_store_value(input\)</span>gps_lat, “gps_lat”) sd_store_value(input<span class="math inline">\(gps_lon, "gps_lon")
-observe({
-  q &lt;- parseQueryString(session\)</span>clientData<span class="math inline">\(url_search)
-  sd_store_value(ifelse(is.null(q\)</span>enc), “web_organico”, q$enc), “id_encuestador”) })</p>
-<section id="si-aún-no-hay-credenciales-de-supabase-guarda-localmente-en-csv-para-pruebas" class="level1">
-<h1>Si aún no hay credenciales de Supabase, guarda localmente en CSV para pruebas</h1>
-<p>if (Sys.getenv(“SUPABASE_HOST”) == ““) { db &lt;- sd_database(ignore = TRUE) } else { db &lt;- sd_database( host = Sys.getenv(”SUPABASE_HOST”), dbname = “postgres”, port = “5432”, user = “postgres”, password = Sys.getenv(“SUPABASE_PASS”), table = “respuestas_tolima” ) } sd_server(db = db) sd_question( id = “P04_rumbo_municipio”, type = “mc”, label = paste0(“4. En general, ¿cree que”, MUNICIPIO_ACTIVO, ” va por buen camino o mal camino?“), option = c(”Buen camino” = “1”, “Mal camino” = “2”, “NS/NR” = “99”) ) sd_question( id = “P06_continuidad_cambio”, type = “mc”, label = “5. ¿Cree que el próximo alcalde debe continuar la línea actual o dar un cambio de rumbo?”, option = c(“Continuar línea actual” = “1”, “Ajustes menores” = “2”, “Cambio total de rumbo” = “3”, “NS/NR” = “99”) )</p>
-opciones_cand &lt;- setNames( candidatos_alcaldia<span class="math inline">\(id_actor,
-  paste0("&lt;div class='card-cand'&gt;&lt;img src='../www/", candidatos_alcaldia\)</span>archivo_foto, “’&gt;<span><b>“, candidatos_alcaldia$nombre_mostrar,”</b></span>
-
-<p>“) ) sd_question( id =”P08_intencion_voto”, type = “mc”, label = “6. Si las elecciones a la Alcaldía fueran este domingo, ¿por cuál votaría?”, option = c(opciones_cand, “Voto en blanco” = “90”, “Ninguno” = “91”, “Aún no decide” = “99”) ) sd_next(next_page = “pag_gestion”)</p>
-<p>sd_question( id = “P10_gestion_alcalde”, type = “mc_buttons”, label = “7. De 1 a 5 (1=Muy Mala, 5=Muy Buena), ¿cómo califica la gestión del actual Alcalde?”, option = c(“1” = “1”, “2” = “2”, “3” = “3”, “4” = “4”, “5” = “5”, “NS/NR” = “99”) ) sd_question( id = “P12_imagen_concejo”, type = “mc”, label = “8. ¿Qué imagen tiene del trabajo actual del Concejo Municipal?”, option = c(“Favorable” = “1”, “Desfavorable” = “2”, “No sabe qué hace el Concejo” = “99”) ) concejales &lt;- actores |&gt; filter(cargo == “Concejo”) sd_question( id = “P13_recordacion_concejal”, type = “select”, label = “9. ¿Recuerda algún concejal actual que haya trabajado por su barrio o vereda?”, option = c(“Ninguno / No recuerda” = “0”, setNames(concejales<span class="math inline">\(id_actor, concejales\)</span>nombre_mostrar)) ) sd_next(next_page = “pag_nbi”) sd_question( id = “P10_gestion_alcalde”, type = “mc_buttons”, label = “7. De 1 a 5 (1=Muy Mala, 5=Muy Buena), ¿cómo califica la gestión del actual Alcalde?”, option = c(“1” = “1”, “2” = “2”, “3” = “3”, “4” = “4”, “5” = “5”, “NS/NR” = “99”) ) sd_question( id = “P12_imagen_concejo”, type = “mc”, label = “8. ¿Qué imagen tiene del trabajo actual del Concejo Municipal?”, option = c(“Favorable” = “1”, “Desfavorable” = “2”, “No sabe qué hace el Concejo” = “99”) ) concejales &lt;- actores |&gt; filter(cargo == “Concejo”) sd_question( id = “P13_recordacion_concejal”, type = “select”, label = “9. ¿Recuerda algún concejal actual que haya trabajado por su barrio o vereda?”, option = c(“Ninguno / No recuerda” = “0”, setNames(concejales<span class="math inline">\(id_actor, concejales\)</span>nombre_mostrar)) ) sd_next(next_page = “pag_nbi”) :::</p>
-<div id="pag_nbi" class="sd-page">
-<p>Condiciones de Vivienda y Hogar (DANE) Fragmento de código sd_question( id = “P14_nbi_vivienda”, type = “mc”, label = “10. Material predominante de pisos y paredes de su vivienda:”, option = c(“Baldosa/cemento y bloque/ladrillo” = “0”, “Pisos en tierra o paredes en tabla/zinc” = “1”) ) sd_question( id = “P15_nbi_servicios”, type = “mc_multiple”, label = “11. Servicios con los que cuenta su vivienda:”, option = c(“Acueducto” = “acueducto”, “Alcantarillado/pozo séptico” = “alcantarillado”, “Energía” = “energia”, “Basuras” = “basuras”) ) sd_question(id = “P16A_personas”, type = “numeric”, label = “12. ¿Cuántas personas viven en este hogar?”) sd_question(id = “P16B_cuartos”, type = “numeric”, label = “13. ¿Cuántos cuartos usan para dormir?”) sd_question(id = “P18A_ocupados”, type = “numeric”, label = “14. ¿Cuántas personas del hogar trabajan?”) sd_question( id = “P18B_educacion_jefe”, type = “mc”, label = “15. Nivel educativo máximo del jefe(a) de hogar:”, option = c(“Ninguno o primaria incompleta” = “1”, “Primaria completa o bachillerato” = “2”, “Técnico o universitario” = “3”) ) sd_question( id = “P17_nbi_inasistencia”, type = “mc”, label = “16. ¿Hay niños entre 6 y 12 años en el hogar que NO asistan al colegio?”, option = c(“No” = “0”, “Sí” = “1”) ) sd_question(id = “P19_sexo”, type = “mc”, label = “17. Sexo:”, option = c(“Hombre” = “1”, “Mujer” = “2”)) sd_question(id = “P20_edad”, type = “numeric”, label = “18. Edad cumplida:”) sd_submit(label = “Finalizar y Enviar”)</p>
-</div>
-<div id="pag_fin_no_vota" class="sd-page">
-<section id="muchas-gracias-por-su-tiempo" class="level3">
-<h3 data-anchor-id="muchas-gracias-por-su-tiempo">Muchas gracias por su tiempo</h3>
-<p>Este estudio aplica únicamente para ciudadanos inscritos para votar en el municipio.</p>
-</section>
-</div>
-<p>#| context: server sd_skip_if(input<span class="math inline">\(P01_vota_municipio == "2" ~ "pag_fin_no_vota")
-sd_store_value(input\)</span>gps_lat, “gps_lat”) sd_store_value(input<span class="math inline">\(gps_lon, "gps_lon")
-observe({
-  q &lt;- parseQueryString(session\)</span>clientData<span class="math inline">\(url_search)
-  sd_store_value(ifelse(is.null(q\)</span>enc), “web_organico”, q$enc), “id_encuestador”) })</p>
-<p>db &lt;- if (Sys.getenv(“SUPABASE_HOST”) == ““) { NULL } else { sd_database( host = Sys.getenv(”SUPABASE_HOST”), dbname = “postgres”, port = “5432”, user = Sys.getenv(“SUPABASE_USER”, unset = “postgres.etotzfwjpuwacrgpcmya”), password = Sys.getenv(“SUPABASE_PASS”), table = “respuestas_tolima” ) } sd_server(db = db)</p>
-<p>
-<script type="application/shiny-prerendered" data-context="server-extras">
-ojs_define <- function(..., .session = shiny::getDefaultReactiveDomain()) {
-  quos <- rlang::enquos(...)
-  vars <- rlang::list2(...)
-  nm <- names(vars)
-  if (is.null(nm)) {
-    nm <- rep_len("", length(vars))
-  }
-  mapply(
-    function(q, nm, val) {
-      # Infer name, if possible
-      if (nm == "") {
-        tryCatch(
-          {
-            nm <- rlang::as_name(q)
-          },
-          error = function(e) {
-            code <- paste(collapse = "\n", deparse(rlang::f_rhs(q)))
-            stop(
-              "ojs_define() could not create a name for the argument: ",
-              code
-            )
-          }
-        )
-      }
-      .session$output[[nm]] <- val
-      outputOptions(.session$output, nm, suspendWhenHidden = FALSE)
-      .session$sendCustomMessage("ojs-export", list(name = nm))
-      NULL
-    },
-    quos,
-    nm,
-    vars,
-    SIMPLIFY = FALSE,
-    USE.NAMES = FALSE
-  )
-  invisible()
-}
-</script>
-</p>
-<!--html_preserve-->
-<script type="application/shiny-prerendered" data-context="dependencies">
-{"type":"list","attributes":{},"value":[]}
-</script>
-<!--/html_preserve-->
-<!--html_preserve-->
-<script type="application/shiny-prerendered" data-context="execution_dependencies">
-{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["packages"]}},"value":[{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["packages","version"]},"class":{"type":"character","attributes":{},"value":["data.frame"]},"row.names":{"type":"integer","attributes":{},"value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33]}},"value":[{"type":"character","attributes":{},"value":["base","cli","compiler","datasets","digest","evaluate","fastmap","graphics","grDevices","htmltools","htmlwidgets","httpuv","jsonlite","knitr","later","lifecycle","magrittr","methods","mime","otel","promises","R6","Rcpp","rlang","rmarkdown","rstudioapi","shiny","stats","tools","utils","xfun","xtable","yaml"]},{"type":"character","attributes":{},"value":["4.6.2","3.6.6","4.6.2","4.6.2","0.6.39","1.0.5","1.2.0","4.6.2","4.6.2","0.5.9","1.6.4","1.6.17","2.0.0","1.52","1.4.8","1.0.5","2.0.5","4.6.2","0.13","0.3.0","1.5.0","2.6.1","1.1.2","1.3.0","2.32","0.19.0","1.15.0","4.6.2","4.6.2","4.6.2","0.62","1.8-8","2.3.12"]}]}]}
-</script>
-<!--/html_preserve-->
-</section>
-
-
+</main>
 <!-- /main column -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
@@ -610,7 +458,7 @@ ojs_define <- function(..., .session = shiny::getDefaultReactiveDomain()) {
     }
   });
   </script>
- <!-- /content -->
+</div> <!-- /content -->
 
 
 

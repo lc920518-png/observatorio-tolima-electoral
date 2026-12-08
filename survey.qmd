@@ -113,9 +113,9 @@ observe({
 
 db <- tryCatch({
   if (Sys.getenv("SUPABASE_HOST") == "") {
-    sd_database(ignore = TRUE)
+    sd_db_connect(ignore = TRUE)
   } else {
-    sd_database(
+    sd_db_connect(
       host = Sys.getenv("SUPABASE_HOST"),
       dbname = "postgres",
       port = "5432",
@@ -126,7 +126,7 @@ db <- tryCatch({
   }
 }, error = function(e) {
   message("ERROR CONEXION SUPABASE: ", conditionMessage(e))
-  sd_database(ignore = TRUE)
+  sd_db_connect(ignore = TRUE)
 })
 
 sd_server(db = db)

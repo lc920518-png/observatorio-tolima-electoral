@@ -2701,8 +2701,11 @@
     }
   },
   "files": {
+    "_survey/survey.html": {
+      "checksum": "943360163c1e14440a03d22bdc5fb191"
+    },
     "app.R": {
-      "checksum": "06b9ee7e627a50d5b95f049e0512a65e"
+      "checksum": "5079ba2b8cf8ca8dc9743069e44bce9d"
     },
     "config/actores_politicos.csv": {
       "checksum": "851541d77ed69a58a0b59d279d1748f6"
@@ -2711,7 +2714,7 @@
       "checksum": "b397914047d1afd5d097415a428cbeeb"
     },
     "survey.qmd": {
-      "checksum": "e69843e0cb18db27933c9b0b52b74142"
+      "checksum": "0c8c950c1c4411b51a59c610929cbd19"
     }
   },
   "users": null
