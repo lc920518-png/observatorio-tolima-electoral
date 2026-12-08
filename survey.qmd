@@ -231,12 +231,11 @@ sd_submit(label = "Finalizar y Enviar")
 :::
 
 ::: {#pag_fin_no_vota .sd-page}
-
-Muchas gracias por su tiempo
+### Muchas gracias por su tiempo
 Este estudio aplica únicamente para ciudadanos inscritos para votar en el municipio.
 :::
 
-Fragmento de código
+```{r}
 #| context: server
 sd_skip_if(input$P01_vota_municipio == "2" ~ "pag_fin_no_vota")
 sd_store_value(input$gps_lat, "gps_lat")
@@ -246,15 +245,16 @@ observe({
   sd_store_value(ifelse(is.null(q$enc), "web_organico", q$enc), "id_encuestador")
 })
 
-# Si aún no hay credenciales de Supabase, guarda localmente en CSV para pruebas
-if (Sys.getenv("SUPABASE_HOST") == "") {
-  db <- sd_database(ignore = TRUE)
+db <- if (Sys.getenv("SUPABASE_HOST") == "") {
+  NULL
 } else {
-  db <- sd_database(
-    host = Sys.getenv("SUPABASE_HOST"), dbname = "postgres", port = "5432",
-    user = "postgres", password = Sys.getenv("SUPABASE_PASS"), table = "respuestas_tolima"
+  sd_database(
+    host = Sys.getenv("SUPABASE_HOST"),
+    dbname = "postgres",
+    port = "5432",
+    user = Sys.getenv("SUPABASE_USER", unset = "postgres.etotzfwjpuwacrgpcmya"),
+    password = Sys.getenv("SUPABASE_PASS"),
+    table = "respuestas_tolima"
   )
 }
 sd_server(db = db)
-
-
