@@ -54,8 +54,25 @@ sd_next(next_page = "pag_politica")
 ```{r}
 sd_question(id = "P04_rumbo_municipio", type = "mc", label = paste0("4. En general, ¿cree que ", MUNICIPIO_ACTIVO, " va por buen camino o mal camino?"), option = c("Buen camino" = "1", "Mal camino" = "2", "NS/NR" = "99"))
 sd_question(id = "P06_continuidad_cambio", type = "mc", label = "5. ¿Cree que el próximo alcalde debe continuar la línea actual o dar un cambio de rumbo?", option = c("Continuar línea actual" = "1", "Ajustes menores" = "2", "Cambio total de rumbo" = "3", "NS/NR" = "99"))
-opciones_cand <- setNames(candidatos_alcaldia$id_actor, paste0("<div class='card-cand'><img src='www/", candidatos_alcaldia$archivo_foto, "'><b>", candidatos_alcaldia$nombre_mostrar, "</b></div>"))
-sd_question(id = "P08_intencion_voto", type = "mc", label = "6. Si las elecciones a la Alcaldía fueran este domingo, ¿por cuál votaría?", option = c(opciones_cand, "Voto en blanco" = "90", "Ninguno" = "91", "Aún no decide" = "99"))
+sd_question(
+  id = "P08_intencion_voto",
+  type = "mc",
+  label = "6. Si las elecciones a la Alcaldía fueran este domingo, ¿por cuál votaría?",
+  option = c(
+    opciones_cand,
+    setNames("88", "<div class='card-cand'><img src='www/otro.jpeg'><b>Otro</b></div>"),
+    "Voto en blanco" = "90",
+    "Ninguno" = "91",
+    "Aún no decide" = "99"
+  )
+)
+
+sd_question(
+  id = "P08_otro_nombre",
+  type = "text",
+  label = "6a. ¿Por cuál otro candidato(a) votaría?"
+)
+
 sd_next(next_page = "pag_gestion")
 ```
 :::
@@ -100,6 +117,7 @@ Este estudio aplica únicamente para ciudadanos inscritos para votar en el munic
 ```{r}
 #| context: server
 sd_skip_if(input$P01_vota_municipio == "2" ~ "pag_fin_no_vota")
+sd_show_if(input$P08_intencion_voto == "88" ~ "P08_otro_nombre")
 
 observe({
   if (!is.null(input$gps_lat)) sd_store_value(input$gps_lat, "gps_lat")
