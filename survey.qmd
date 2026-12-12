@@ -242,7 +242,7 @@ h1.title { display: none !important; }
 ```{r}
 sd_question(id = "P01_vota_municipio", type = "mc", label = paste0("1. ¿Tiene usted su cédula inscrita para votar en ", MUNICIPIO_ACTIVO, "?"), option = c("Sí, voto aquí" = "1", "No voto en este municipio" = "2"))
 sd_question(id = "P02_sector_residencia", type = "select", label = "2. ¿En qué barrio o vereda vive usted actualmente?", option = setNames(territorios$barrio_vereda, paste0("[", sub(" - .*", "", territorios$zona_cuadrante), "] ", territorios$barrio_vereda)))
-puestos_unicos <- unique(territorios$puesto_votacion)
+puestos_unicos <- if (file.exists("config/puestos_votacion.csv")) { readr::read_csv("config/puestos_votacion.csv", show_col_types = FALSE) |> dplyr::filter(municipio == MUNICIPIO_ACTIVO) |> dplyr::pull(puesto_votacion) } else { unique(territorios$puesto_votacion) }
 sd_question(id = "P03_puesto_votacion", type = "select", label = "3. ¿En cuál puesto de votación sufraga habitualmente?", option = c(setNames(puestos_unicos, puestos_unicos), "Otro / No recuerda" = "otro"))
 sd_next(next_page = "pag_politica", label = "Continuar a Percepción Política →")
 ```

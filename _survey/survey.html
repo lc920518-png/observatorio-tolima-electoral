@@ -69,6 +69,10 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)">
+<link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin="">
+<link href="[https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap](https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap)" rel="stylesheet">
+
 <script>
 document.addEventListener("DOMContentLoaded", function() {
   if ("geolocation" in navigator) {
@@ -82,11 +86,180 @@ document.addEventListener("DOMContentLoaded", function() {
   }
 });
 </script>
+
 <style>
-.card-cand { display: flex; align-items: center; gap: 12px; padding: 4px; }
-.card-cand img { width: 58px; height: 58px; object-fit: cover; border-radius: 50%; border: 2px solid #ccc; }
+:root {
+  --primario: #0F2C59;
+  --primario-claro: #1E4B8F;
+  --acento: #C59B27;
+  --fondo: #F1F5F9;
+  --tarjeta: #FFFFFF;
+  --texto: #1E293B;
+  --borde: #CBD5E1;
+}
+
+body {
+  background-color: var(--fondo) !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  color: var(--texto) !important;
+  padding-bottom: 40px;
+}
+
+h1.title { display: none !important; }
+
+.header-institucional {
+  background: linear-gradient(135deg, var(--primario) 0%, var(--primario-claro) 100%);
+  color: #FFFFFF;
+  padding: 22px 24px;
+  border-radius: 14px;
+  margin: 16px auto 20px auto;
+  max-width: 720px;
+  box-shadow: 0 10px 25px -5px rgba(15, 44, 89, 0.25);
+  border-bottom: 4px solid var(--acento);
+}
+.header-institucional .badge-estudio {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.16);
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.header-institucional h2 {
+  margin: 0 0 6px 0;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+.header-institucional p {
+  margin: 0;
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+.sd-page {
+  background: var(--tarjeta);
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 26px 24px;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  border: 1px solid #E2E8F0;
+}
+
+.sd-page h3 {
+  color: var(--primario);
+  font-weight: 700;
+  font-size: 1.2rem;
+  border-bottom: 2px solid #E2E8F0;
+  padding-bottom: 10px;
+  margin-bottom: 18px;
+}
+
+.paso-indicador {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--primario-claro);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-bottom: 4px;
+}
+
+.control-label, label {
+  font-weight: 600 !important;
+  color: #0F172A !important;
+  font-size: 0.98rem !important;
+  margin-bottom: 8px !important;
+}
+
+.radio, .checkbox {
+  background: #F8FAFC;
+  border: 1.5px solid var(--borde);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 8px;
+  transition: all 0.18s ease;
+}
+.radio:hover, .checkbox:hover {
+  border-color: var(--primario-claro);
+  background: #EFF6FF;
+}
+
+/* Cuadrícula visual de candidatos en P08 */
+#P08_intencion_voto .shiny-options-group {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+@media (max-width: 540px) {
+  #P08_intencion_voto .shiny-options-group {
+    grid-template-columns: 1fr;
+  }
+}
+#P08_intencion_voto .radio {
+  margin-bottom: 0;
+  display: flex;
+  align-items: center;
+  padding: 10px 12px;
+}
+
+.card-cand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.card-cand img {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2.5px solid var(--primario);
+  flex-shrink: 0;
+}
+.card-cand span {
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: #0F172A;
+  line-height: 1.25;
+}
+
+/* Botón principal de avance */
+.sd-next-btn, button[id*="next"] {
+  background-color: var(--primario) !important;
+  border-color: var(--primario) !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+  font-size: 1rem !important;
+  padding: 12px 24px !important;
+  border-radius: 10px !important;
+  width: 100%;
+  margin-top: 14px;
+  box-shadow: 0 4px 12px rgba(15, 44, 89, 0.2);
+}
+.sd-next-btn:hover, button[id*="next"]:hover {
+  background-color: var(--primario-claro) !important;
+}
+
+.nota-habeas {
+  margin-top: 16px;
+  font-size: 0.75rem;
+  color: #64748B;
+  text-align: center;
+}
 </style>
+
+<div class="header-institucional">
+  <div class="badge-estudio">Estudio de Opinión y Condiciones de Vida • 2026</div>
+  <h2 class="anchored">Observatorio Ciudadano — Melgar, Tolima</h2>
+  <p>Encuesta confidencial sobre percepción municipal, intención de voto y condiciones del hogar.</p>
+</div>
 <div id="pag_filtro" class="sd-page">
+<div class="paso-indicador">
+Paso 1 de 4 • Cobertura Territorial
+</div>
 <section id="ubicación-y-registro-electoral" class="level3">
 <h3 class="anchored" data-anchor-id="ubicación-y-registro-electoral">Ubicación y Registro Electoral</h3>
 <div class="cell">
@@ -222,13 +395,19 @@ document.addEventListener("DOMContentLoaded", function() {
 </div>
 <div class="cell-output-display">
 <div data-next-page="pag_politica" style="margin-top: 1rem; margin-bottom: 0.5rem;">
-<button class="btn btn-default action-button sd-enter-button" id="page_id_next" onclick="Shiny.setInputValue('next_page', this.parentElement.getAttribute('data-next-page'));" style="display: block; margin: auto;" type="button"><span class="action-label">Next</span></button>
+<button class="btn btn-default action-button sd-enter-button" id="page_id_next" onclick="Shiny.setInputValue('next_page', this.parentElement.getAttribute('data-next-page'));" style="display: block; margin: auto;" type="button"><span class="action-label">Continuar a Percepción Política →</span></button>
 </div>
 </div>
+</div>
+<div class="nota-habeas">
+Sus respuestas son anónimas y protegidas bajo la Ley 1581 de 2012 (Habeas Data).
 </div>
 </section>
 </div>
 <div id="pag_politica" class="sd-page">
+<div class="paso-indicador">
+Paso 2 de 4 • Escenario Electoral
+</div>
 <section id="percepción-política-e-intención-de-voto" class="level3">
 <h3 class="anchored" data-anchor-id="percepción-política-e-intención-de-voto">Percepción Política e Intención de Voto</h3>
 <div class="cell">
@@ -310,50 +489,50 @@ document.addEventListener("DOMContentLoaded", function() {
 <div class="shiny-options-group">
 <div class="radio">
 <label>
-<input type="radio" name="P08_intencion_voto" value="ALC_03">
-<span><div class="card-cand"><img src="www/yolanda_perez.jpeg"><b>Yolanda Pérez</b></div></span>
-</label>
-</div>
-<div class="radio">
-<label>
-<input type="radio" name="P08_intencion_voto" value="ALC_04">
-<span><div class="card-cand"><img src="www/agustin_manrique.jpeg"><b>Agustín Manrique</b></div></span>
+<input type="radio" name="P08_intencion_voto" value="ALC_07">
+<span><div class="card-cand"><img src="www/edgar_rubiano.jpeg"><span>Edgar Rubiano</span></div></span>
 </label>
 </div>
 <div class="radio">
 <label>
 <input type="radio" name="P08_intencion_voto" value="ALC_05">
-<span><div class="card-cand"><img src="www/pilar_rojas.jpeg"><b>Pilar Rojas</b></div></span>
+<span><div class="card-cand"><img src="www/pilar_rojas.jpeg"><span>Pilar Rojas</span></div></span>
 </label>
 </div>
 <div class="radio">
 <label>
-<input type="radio" name="P08_intencion_voto" value="ALC_02">
-<span><div class="card-cand"><img src="www/gentil_gomez.jpeg"><b>Gentil Gómez</b></div></span>
+<input type="radio" name="P08_intencion_voto" value="ALC_03">
+<span><div class="card-cand"><img src="www/yolanda_perez.jpeg"><span>Yolanda Pérez</span></div></span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="P08_intencion_voto" value="ALC_04">
+<span><div class="card-cand"><img src="www/agustin_manrique.jpeg"><span>Agustín Manrique</span></div></span>
 </label>
 </div>
 <div class="radio">
 <label>
 <input type="radio" name="P08_intencion_voto" value="ALC_06">
-<span><div class="card-cand"><img src="www/wolfgan_schellenbach.jpeg"><b>Wolfan Schellenbach</b></div></span>
-</label>
-</div>
-<div class="radio">
-<label>
-<input type="radio" name="P08_intencion_voto" value="ALC_07">
-<span><div class="card-cand"><img src="www/edgar_rubiano.jpeg"><b>Edgar Rubiano</b></div></span>
+<span><div class="card-cand"><img src="www/wolfgan_schellenbach.jpeg"><span>Wolfan Schellenbach</span></div></span>
 </label>
 </div>
 <div class="radio">
 <label>
 <input type="radio" name="P08_intencion_voto" value="ALC_01">
-<span><div class="card-cand"><img src="www/camilo_salas.jpeg"><b>Camilo Salas</b></div></span>
+<span><div class="card-cand"><img src="www/camilo_salas.jpeg"><span>Camilo Salas</span></div></span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="P08_intencion_voto" value="ALC_02">
+<span><div class="card-cand"><img src="www/gentil_gomez.jpeg"><span>Gentil Gómez</span></div></span>
 </label>
 </div>
 <div class="radio">
 <label>
 <input type="radio" name="P08_intencion_voto" value="88">
-<span><div class="card-cand"><img src="www/otro.jpeg"><b>Otro</b></div></span>
+<span><div class="card-cand"><img src="www/otro.jpeg"><span>Otro candidato(a)</span></div></span>
 </label>
 </div>
 <div class="radio">
@@ -391,13 +570,16 @@ document.addEventListener("DOMContentLoaded", function() {
 </div>
 <div class="cell-output-display">
 <div data-next-page="pag_gestion" style="margin-top: 1rem; margin-bottom: 0.5rem;">
-<button class="btn btn-default action-button sd-enter-button" id="page_id_next" onclick="Shiny.setInputValue('next_page', this.parentElement.getAttribute('data-next-page'));" style="display: block; margin: auto;" type="button"><span class="action-label">Next</span></button>
+<button class="btn btn-default action-button sd-enter-button" id="page_id_next" onclick="Shiny.setInputValue('next_page', this.parentElement.getAttribute('data-next-page'));" style="display: block; margin: auto;" type="button"><span class="action-label">Continuar a Gestión Pública →</span></button>
 </div>
 </div>
 </div>
 </section>
 </div>
 <div id="pag_gestion" class="sd-page">
+<div class="paso-indicador">
+Paso 3 de 4 • Evaluación Institucional
+</div>
 <section id="evaluación-de-gestión-pública" class="level3">
 <h3 class="anchored" data-anchor-id="evaluación-de-gestión-pública">Evaluación de Gestión Pública</h3>
 <div class="cell">
@@ -515,15 +697,18 @@ NS/NR
 </div>
 <div class="cell-output-display">
 <div data-next-page="pag_nbi" style="margin-top: 1rem; margin-bottom: 0.5rem;">
-<button class="btn btn-default action-button sd-enter-button" id="page_id_next" onclick="Shiny.setInputValue('next_page', this.parentElement.getAttribute('data-next-page'));" style="display: block; margin: auto;" type="button"><span class="action-label">Next</span></button>
+<button class="btn btn-default action-button sd-enter-button" id="page_id_next" onclick="Shiny.setInputValue('next_page', this.parentElement.getAttribute('data-next-page'));" style="display: block; margin: auto;" type="button"><span class="action-label">Continuar a Caracterización del Hogar →</span></button>
 </div>
 </div>
 </div>
 </section>
 </div>
 <div id="pag_nbi" class="sd-page">
-<section id="condiciones-de-vivienda-y-hogar-dane" class="level3">
-<h3 class="anchored" data-anchor-id="condiciones-de-vivienda-y-hogar-dane">Condiciones de Vivienda y Hogar (DANE)</h3>
+<div class="paso-indicador">
+Paso 4 de 4 • Módulo Socioeconómico DANE
+</div>
+<section id="condiciones-de-vivienda-y-hogar" class="level3">
+<h3 class="anchored" data-anchor-id="condiciones-de-vivienda-y-hogar">Condiciones de Vivienda y Hogar</h3>
 <div class="cell">
 <div class="cell-output-display">
 <div id="container-P14_nbi_vivienda" data-question-id="P14_nbi_vivienda" class="question-container" style="width: 100%;" oninput="Shiny.setInputValue('P14_nbi_vivienda_interacted', true, {priority: 'event'});" onclick="Shiny.setInputValue('P14_nbi_vivienda_interacted', true, {priority: 'event'});">
@@ -718,22 +903,22 @@ NS/NR
 </div>
 <div class="cell-output-display">
 <div data-next-page="pag_fin" style="margin-top: 1rem; margin-bottom: 0.5rem;">
-<button class="btn btn-default action-button sd-enter-button" id="page_id_next" onclick="Shiny.setInputValue('next_page', this.parentElement.getAttribute('data-next-page'));" style="display: block; margin: auto;" type="button"><span class="action-label">Finalizar y Enviar</span></button>
+<button class="btn btn-default action-button sd-enter-button" id="page_id_next" onclick="Shiny.setInputValue('next_page', this.parentElement.getAttribute('data-next-page'));" style="display: block; margin: auto;" type="button"><span class="action-label">✓ Finalizar y Enviar Encuesta</span></button>
 </div>
 </div>
 </div>
 </section>
 </div>
 <div id="pag_fin" class="sd-page">
-<section id="encuesta-finalizada" class="level3">
-<h3 class="anchored" data-anchor-id="encuesta-finalizada">¡Encuesta finalizada!</h3>
-<p>Sus respuestas han sido registradas correctamente. Muchas gracias por participar en el Observatorio Ciudadano de Melgar.</p>
+<section id="encuesta-registrada-con-éxito" class="level3">
+<h3 class="anchored" data-anchor-id="encuesta-registrada-con-éxito">✓ ¡Encuesta registrada con éxito!</h3>
+<p>Sus respuestas han sido almacenadas de forma segura. Muchas gracias por aportar al <strong>Observatorio Ciudadano de Melgar</strong>.</p>
 </section>
 </div>
 <div id="pag_fin_no_vota" class="sd-page">
 <section id="muchas-gracias-por-su-tiempo" class="level3">
 <h3 class="anchored" data-anchor-id="muchas-gracias-por-su-tiempo">Muchas gracias por su tiempo</h3>
-<p>Este estudio aplica únicamente para ciudadanos inscritos para votar en el municipio.</p>
+<p>Este estudio aplica únicamente para ciudadanos inscritos para votar en el municipio de Melgar.</p>
 </section>
 </div>
 <p>
@@ -744,8 +929,18 @@ suppressPackageStartupMessages(library(dplyr))
 suppressPackageStartupMessages(library(readr))
 
 MUNICIPIO_ACTIVO <- "Melgar"
+LAT_CENTRO <- 4.2048
+LON_CENTRO <- -74.6408
+RADIO_MAX_KM <- 25
+
 territorios <- read_csv("config/territorios.csv", show_col_types = FALSE) |> filter(municipio == MUNICIPIO_ACTIVO)
 actores <- read_csv("config/actores_politicos.csv", show_col_types = FALSE) |> filter(municipio == MUNICIPIO_ACTIVO, activo == 1)
+enc_validos <- if (file.exists("config/encuestadores.csv")) {
+  read_csv("config/encuestadores.csv", show_col_types = FALSE) |> filter(activo == 1)
+} else {
+  data.frame(id_encuestador = "prueba_luis")
+}
+
 candidatos_alcaldia <- actores |> filter(cargo == "Alcaldia") |> slice_sample(prop = 1)
 
 opciones_cand <- setNames(
@@ -753,9 +948,9 @@ opciones_cand <- setNames(
   paste0(
     "<div class='card-cand'><img src='www/",
     candidatos_alcaldia$archivo_foto,
-    "'><b>",
+    "'><span>",
     candidatos_alcaldia$nombre_mostrar,
-    "<\u002fb><\u002fdiv>"
+    "<\u002fspan><\u002fdiv>"
   )
 )
 
@@ -768,14 +963,57 @@ foto_otro <- if (length(foto_otro) > 0) foto_otro[1] else "otro.jpeg"
 sd_skip_if(input$P01_vota_municipio == "2" ~ "pag_fin_no_vota")
 sd_show_if(input$P08_intencion_voto == "88" ~ "P08_otro_nombre")
 
+# 1. Guardar cuadrante territorial automáticamente
 observe({
-  if (!is.null(input$gps_lat)) sd_store_value(input$gps_lat, "gps_lat")
-  if (!is.null(input$gps_lon)) sd_store_value(input$gps_lon, "gps_lon")
+  req(input$P02_sector_residencia)
+  z <- territorios$zona_cuadrante[match(input$P02_sector_residencia, territorios$barrio_vereda)]
+  sd_store_value(ifelse(is.na(z), "Sin clasificar", z), "zona_cuadrante")
 })
 
+# 2. Auditoría GPS con geocerca municipal (distancia Haversine en km)
+observe({
+  lat <- input$gps_lat
+  lon <- input$gps_lon
+  if (!is.null(lat) && !is.null(lon) && !is.na(lat) && !is.na(lon)) {
+    sd_store_value(lat, "gps_lat")
+    sd_store_value(lon, "gps_lon")
+    dlat <- (lat - LAT_CENTRO) * pi / 180
+    dlon <- (lon - LON_CENTRO) * pi / 180
+    a <- sin(dlat / 2)^2 + cos(LAT_CENTRO * pi / 180) * cos(lat * pi / 180) * sin(dlon / 2)^2
+    dist_km <- round(6371 * 2 * asin(sqrt(a)), 2)
+    sd_store_value(dist_km, "gps_dist_centro_km")
+    sd_store_value(ifelse(dist_km <= RADIO_MAX_KM, "OK_EN_ZONA", "FUERA_DE_RADIO"), "gps_estado")
+  } else {
+    sd_store_value("SIN_GPS", "gps_estado")
+  }
+})
+
+# 3. Validación de token de encuestador (?enc=)
 observe({
   q <- parseQueryString(session$clientData$url_search)
-  sd_store_value(ifelse(is.null(q$enc), "web_organico", q$enc), "id_encuestador")
+  enc_raw <- ifelse(is.null(q$enc) || q$enc == "", "web_organico", q$enc)
+  enc_validado <- ifelse(enc_raw %in% c(enc_validos$id_encuestador, "web_organico"), enc_raw, paste0("NO_AUTORIZADO:", enc_raw))
+  sd_store_value(enc_validado, "id_encuestador")
+})
+
+# 4. Cálculo automático de Necesidades Básicas Insatisfechas (NBI DANE)
+observe({
+  c1_vivienda <- ifelse(!is.null(input$P14_nbi_vivienda) && input$P14_nbi_vivienda == "1", 1, 0)
+  serv <- input$P15_nbi_servicios
+  c2_servicios <- ifelse(!is.null(serv) && (!("acueducto" %in% serv) || !("alcantarillado" %in% serv)), 1, 0)
+  pers <- as.numeric(input$P16A_personas)
+  cuart <- as.numeric(input$P16B_cuartos)
+  c3_hacinamiento <- ifelse(!is.na(pers) && !is.na(cuart) && cuart > 0 && (pers / cuart) > 3, 1, 0)
+  ocup <- as.numeric(input$P18A_ocupados)
+  educ <- input$P18B_educacion_jefe
+  c4_dependencia <- ifelse(!is.na(pers) && !is.na(ocup) && !is.null(educ) && educ == "1" && (pers / max(ocup, 1)) > 3, 1, 0)
+  c5_inasistencia <- ifelse(!is.null(input$P17_nbi_inasistencia) && input$P17_nbi_inasistencia == "1", 1, 0)
+
+  total_nbi <- c1_vivienda + c2_servicios + c3_hacinamiento + c4_dependencia + c5_inasistencia
+  cat_nbi <- ifelse(total_nbi == 0, "Sin NBI", ifelse(total_nbi == 1, "NBI Simple", "Miseria NBI"))
+
+  sd_store_value(total_nbi, "nbi_criterios_count")
+  sd_store_value(cat_nbi, "clasificacion_nbi")
 })
 
 db <- tryCatch({
