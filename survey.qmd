@@ -280,6 +280,7 @@ sd_question(id = "P10_gestion_alcalde", type = "mc_buttons", label = "7. De 1 a 
 sd_question(id = "P12_imagen_concejo", type = "mc", label = "8. ¿Qué imagen tiene del trabajo actual del Concejo Municipal?", option = c("Favorable" = "1", "Desfavorable" = "2", "No sabe qué hace el Concejo" = "99"))
 concejales <- actores |> filter(cargo == "Concejo")
 sd_question(id = "P13_recordacion_concejal", type = "select", label = "9. ¿Recuerda algún concejal actual que haya trabajado por su barrio o vereda?", option = c("Ninguno / No recuerda" = "0", setNames(concejales$id_actor, concejales$nombre_mostrar)))
+sd_question(id = "P13B_gestion_concejal", type = "mc", label = "9a. ¿Cómo califica la gestión de ese concejal en su barrio o vereda?", option = c("Buena" = "1", "Regular" = "2", "Mala" = "3"))
 sd_next(next_page = "pag_nbi", label = "Continuar a Caracterización del Hogar →")
 ```
 :::
@@ -368,6 +369,7 @@ Este estudio aplica únicamente para ciudadanos inscritos para votar en el munic
 #| context: server
 sd_skip_if(input$P01_vota_municipio == "2" ~ "pag_fin_no_vota")
 sd_show_if(input$P08_intencion_voto == "88" ~ "P08_otro_nombre")
+sd_show_if(input$P13_recordacion_concejal != "0" ~ "P13B_gestion_concejal")
 
 # 1. Guardar cuadrante territorial automáticamente
 observe({
