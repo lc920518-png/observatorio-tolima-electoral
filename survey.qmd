@@ -147,43 +147,9 @@ db <- tryCatch({
       SD_DBNAME = "postgres",
       SD_PORT = "5432",
       SD_USER = Sys.getenv("SUPABASE_USER", unset = "postgres.etotzfwjpuwacrgpcmya"),
-      SD_PASSWORD = Sys.getenv("SUPABASE_PASS")
-    )
-    sd_db_connect(table = "respuestas_tolima")
-  }
-}, error = function(e) {
-  message("ERROR CONEXION SUPABASE: ", conditionMessage(e))
-  sd_db_connect(ignore = TRUE)
-})
-
-sd_server(db = db)
-```
-```{r}
-#| context: server
-sd_skip_if(input$P01_vota_municipio == "2" ~ "pag_fin_no_vota")
-sd_show_if(input$P08_intencion_voto == "88" ~ "P08_otro_nombre")
-
-observe({
-  if (!is.null(input$gps_lat)) sd_store_value(input$gps_lat, "gps_lat")
-  if (!is.null(input$gps_lon)) sd_store_value(input$gps_lon, "gps_lon")
-})
-
-observe({
-  q <- parseQueryString(session$clientData$url_search)
-  sd_store_value(ifelse(is.null(q$enc), "web_organico", q$enc), "id_encuestador")
-})
-
-db <- tryCatch({
-  if (Sys.getenv("SUPABASE_HOST") == "") {
-    sd_db_connect(ignore = TRUE)
-  } else {
-    Sys.setenv(
-      SD_HOST = Sys.getenv("SUPABASE_HOST"),
-      SD_DBNAME = "postgres",
-      SD_PORT = "6543",
-      SD_USER = Sys.getenv("SUPABASE_USER", unset = "postgres.etotzfwjpuwacrgpcmya"),
       SD_PASSWORD = Sys.getenv("SUPABASE_PASS"),
-      PGCONNECT_TIMEOUT = "8"
+      PGCONNECT_TIMEOUT = "8",
+      PGGSSENCMODE = "disable"
     )
     sd_db_connect(table = "respuestas_tolima")
   }
