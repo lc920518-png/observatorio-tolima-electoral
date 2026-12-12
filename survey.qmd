@@ -133,14 +133,14 @@ db <- tryCatch({
   if (Sys.getenv("SUPABASE_HOST") == "") {
     sd_db_connect(ignore = TRUE)
   } else {
-    Sys.setenv(
-      SD_HOST = Sys.getenv("SUPABASE_HOST"),
-      SD_DBNAME = "postgres",
-      SD_PORT = "5432",
-      SD_USER = Sys.getenv("SUPABASE_USER", unset = "postgres.etotzfwjpuwacrgpcmya"),
-      SD_PASSWORD = Sys.getenv("SUPABASE_PASS")
+    sd_db_connect(
+      host = Sys.getenv("SUPABASE_HOST"),
+      dbname = "postgres",
+      port = "5432",
+      user = Sys.getenv("SUPABASE_USER", unset = "postgres.etotzfwjpuwacrgpcmya"),
+      password = Sys.getenv("SUPABASE_PASS"),
+      table = "respuestas_tolima"
     )
-    sd_db_connect(table = "respuestas_tolima")
   }
 }, error = function(e) {
   message("ERROR CONEXION SUPABASE: ", conditionMessage(e))

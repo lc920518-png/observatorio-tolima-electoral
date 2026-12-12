@@ -2708,13 +2708,37 @@
       "checksum": "5079ba2b8cf8ca8dc9743069e44bce9d"
     },
     "config/actores_politicos.csv": {
-      "checksum": "851541d77ed69a58a0b59d279d1748f6"
+      "checksum": "350e9a1a6d0dac3c610a14baecd81e8a"
     },
     "config/territorios.csv": {
       "checksum": "b397914047d1afd5d097415a428cbeeb"
     },
     "survey.qmd": {
-      "checksum": "0c8c950c1c4411b51a59c610929cbd19"
+      "checksum": "5dfa44478b7dce15963878b55011849d"
+    },
+    "www/agustin_manrique.jpeg": {
+      "checksum": "3aa414735a576cd4c84246f49a059b64"
+    },
+    "www/camilo_salas.jpeg": {
+      "checksum": "a6de4236779396efc7455af2ef9c6c61"
+    },
+    "www/edgar_rubiano.jpeg": {
+      "checksum": "7f8803a542830fba1cf47332f99d9b67"
+    },
+    "www/gentil_gomez.jpeg": {
+      "checksum": "ef4779e4ef7353daa6776a5d68f62474"
+    },
+    "www/otro.jpeg": {
+      "checksum": "caf3321009a1d7be59c6c8cb10d71350"
+    },
+    "www/pilar_rojas.jpeg": {
+      "checksum": "9e5710346f602946966b604533813c76"
+    },
+    "www/wolfgan_schellenbach.jpeg": {
+      "checksum": "c30a95d0c6acaa5162c5fbcb73150d97"
+    },
+    "www/yolanda_perez.jpeg": {
+      "checksum": "7df17b3db2a0134c2500aa7844620136"
     }
   },
   "users": null
