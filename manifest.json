@@ -2702,16 +2702,16 @@
   },
   "files": {
     "_survey/pages.rds": {
-      "checksum": "512c232764a3115d7cf6d9e517a84b50"
+      "checksum": "d41592d4e2bfde0cf8638d864747c3f6"
     },
     "_survey/questions.yml": {
-      "checksum": "b5765f9fbfb049d1003c74e822145550"
+      "checksum": "530380e41e0993472b6825e18646f697"
     },
     "_survey/survey.html": {
-      "checksum": "9fa567e21890c0b5af23e2df8f217f01"
+      "checksum": "d932f028237e03ab64ae60b2de24483b"
     },
     "app.R": {
-      "checksum": "5079ba2b8cf8ca8dc9743069e44bce9d"
+      "checksum": "25bb8dc6604048c25f9e78479f071e4e"
     },
     "config/actores_politicos.csv": {
       "checksum": "350e9a1a6d0dac3c610a14baecd81e8a"
@@ -2720,7 +2720,7 @@
       "checksum": "b397914047d1afd5d097415a428cbeeb"
     },
     "survey.qmd": {
-      "checksum": "3db5a8f90ca68b27ae03476ca5e6435d"
+      "checksum": "e89e3ea85cdc3ebe18a4b78d0f237164"
     },
     "www/agustin_manrique.jpeg": {
       "checksum": "3aa414735a576cd4c84246f49a059b64"

@@ -65,14 +65,24 @@ P08_intencion_voto:
   label: []
   label_html: []
   options:
-    Precandidato Alcaldía 3: cand_03
-    Precandidato Alcaldía 2: cand_02
-    Precandidato Alcaldía 1: cand_01
+    Camilo Salas: ALC_01
+    Wolfan Schellenbach: ALC_06
+    Edgar Rubiano: ALC_07
+    Agustín Manrique: ALC_04
+    Pilar Rojas: ALC_05
+    Yolanda Pérez: ALC_03
+    Gentil Gómez: ALC_02
+    Otro: '88'
     Voto en blanco: '90'
     Ninguno: '91'
     Aún no decide: '99'
-P10_gestion_alcalde:
+P08_otro_nombre:
   index: 7
+  type: text
+  label: 6a. ¿Por cuál otro candidato(a) votaría?
+  label_html: 6a. ¿Por cuál otro candidato(a) votaría?
+P10_gestion_alcalde:
+  index: 8
   type: mc_buttons
   label: []
   label_html: []
@@ -84,7 +94,7 @@ P10_gestion_alcalde:
     '5': '5'
     NS/NR: '99'
 P12_imagen_concejo:
-  index: 8
+  index: 9
   type: mc
   label: []
   label_html: []
@@ -93,7 +103,7 @@ P12_imagen_concejo:
     Desfavorable: '2'
     No sabe qué hace el Concejo: '99'
 P13_recordacion_concejal:
-  index: 9
+  index: 10
   type: select
   label: []
   label_html: []
@@ -113,7 +123,7 @@ P13_recordacion_concejal:
     MARCOLINO PALACIOS ESPITIA: conc_12
     ELIZABETH RINCON BETANCOURT: conc_13
 P14_nbi_vivienda:
-  index: 10
+  index: 11
   type: mc
   label: []
   label_html: []
@@ -121,7 +131,7 @@ P14_nbi_vivienda:
     Baldosa/cemento y bloque/ladrillo: '0'
     Pisos en tierra o paredes en tabla/zinc: '1'
 P15_nbi_servicios:
-  index: 11
+  index: 12
   type: mc_multiple
   label: []
   label_html: []
@@ -131,22 +141,22 @@ P15_nbi_servicios:
     Energía: energia
     Basuras: basuras
 P16A_personas:
-  index: 12
-  type: text
-  label: []
-  label_html: []
-P16B_cuartos:
   index: 13
   type: text
   label: []
   label_html: []
-P18A_ocupados:
+P16B_cuartos:
   index: 14
   type: text
   label: []
   label_html: []
-P18B_educacion_jefe:
+P18A_ocupados:
   index: 15
+  type: text
+  label: []
+  label_html: []
+P18B_educacion_jefe:
+  index: 16
   type: mc
   label: []
   label_html: []
@@ -155,7 +165,7 @@ P18B_educacion_jefe:
     Primaria completa o bachillerato: '2'
     Técnico o universitario: '3'
 P17_nbi_inasistencia:
-  index: 16
+  index: 17
   type: mc
   label: []
   label_html: []
@@ -163,7 +173,7 @@ P17_nbi_inasistencia:
     'No': '0'
     Sí: '1'
 P19_sexo:
-  index: 17
+  index: 18
   type: mc
   label: []
   label_html: []
@@ -171,7 +181,7 @@ P19_sexo:
     Hombre: '1'
     Mujer: '2'
 P20_edad:
-  index: 18
+  index: 19
   type: text
   label: []
   label_html: []
