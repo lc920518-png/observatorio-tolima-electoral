@@ -2702,13 +2702,13 @@
   },
   "files": {
     "_survey/pages.rds": {
-      "checksum": "d41592d4e2bfde0cf8638d864747c3f6"
+      "checksum": "8dd84652d538eba1f9ce40b8d0d516c1"
     },
     "_survey/questions.yml": {
-      "checksum": "530380e41e0993472b6825e18646f697"
+      "checksum": "cc6981276b1905ede77a62cb2804eca5"
     },
     "_survey/survey.html": {
-      "checksum": "29f76c1a5374be2cd899ede65d1e093f"
+      "checksum": "98fb7ac13942d8b774ede01a04ed8ca9"
     },
     "app.R": {
       "checksum": "fe0f9f045b7a0e5b12432dde8ec78f0e"
@@ -2716,11 +2716,17 @@
     "config/actores_politicos.csv": {
       "checksum": "350e9a1a6d0dac3c610a14baecd81e8a"
     },
+    "config/encuestadores.csv": {
+      "checksum": "142a0b42354fb16c3bb9d1c42f14b37d"
+    },
+    "config/puestos_votacion.csv": {
+      "checksum": "f5cd135b46d019f7f16b1918452e0fe1"
+    },
     "config/territorios.csv": {
-      "checksum": "b397914047d1afd5d097415a428cbeeb"
+      "checksum": "669e567c755c5aeff3a0d680fb52233e"
     },
     "survey.qmd": {
-      "checksum": "4b879c27707e30ca2fe87871b4a2ac07"
+      "checksum": "4590b44fd882d9bc3fdde9553d19b21d"
     },
     "www/agustin_manrique.jpeg": {
       "checksum": "3aa414735a576cd4c84246f49a059b64"
