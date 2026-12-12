@@ -2701,8 +2701,14 @@
     }
   },
   "files": {
+    "_survey/pages.rds": {
+      "checksum": "512c232764a3115d7cf6d9e517a84b50"
+    },
+    "_survey/questions.yml": {
+      "checksum": "b5765f9fbfb049d1003c74e822145550"
+    },
     "_survey/survey.html": {
-      "checksum": "943360163c1e14440a03d22bdc5fb191"
+      "checksum": "9fa567e21890c0b5af23e2df8f217f01"
     },
     "app.R": {
       "checksum": "5079ba2b8cf8ca8dc9743069e44bce9d"
@@ -2714,7 +2720,7 @@
       "checksum": "b397914047d1afd5d097415a428cbeeb"
     },
     "survey.qmd": {
-      "checksum": "5dfa44478b7dce15963878b55011849d"
+      "checksum": "3db5a8f90ca68b27ae03476ca5e6435d"
     },
     "www/agustin_manrique.jpeg": {
       "checksum": "3aa414735a576cd4c84246f49a059b64"

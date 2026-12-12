@@ -1,0 +1,178 @@
+# ! JUST READ - don't change the content of this file
+# Question structure extracted from survey.html
+P01_vota_municipio:
+  index: 1
+  type: mc
+  label: []
+  label_html: []
+  options:
+    Sí, voto aquí: '1'
+    No voto en este municipio: '2'
+P02_sector_residencia:
+  index: 2
+  type: select
+  label: []
+  label_html: []
+  options:
+    Centro: Centro
+    Versalles: Versalles
+    La Laguna: La Laguna
+    Rojas Pinilla: Rojas Pinilla
+    Icacal: Icacal
+    Sicomoro / Galán: Sicomoro / Galán
+    Corredor Suburbano (Vía Carmen / Boquerón): Corredor Suburbano (Vía Carmen / Boquerón)
+    Vereda Chimbi: Vereda Chimbi
+    Vereda Cualamaná: Vereda Cualamaná
+    Vereda Alto de la Palma / Otras Veredas: Vereda Alto de la Palma / Otras Veredas
+P03_puesto_votacion:
+  index: 3
+  type: select
+  label: []
+  label_html: []
+  options:
+    INST.EDUC.TEC.SUMAPAZ SED 1 P: INST.EDUC.TEC.SUMAPAZ SED 1 P
+    IE SUMAPAZ SD GABRIELA MISTRAL: IE SUMAPAZ SD GABRIELA MISTRAL
+    IE TEC SUMAPAZ SD SANTA CLARA: IE TEC SUMAPAZ SD SANTA CLARA
+    INST.EDUC.TEC.SUMAPAZ SED 17: INST.EDUC.TEC.SUMAPAZ SED 17
+    INST.EDUC.TEC.SUMAPAZ SED IV: INST.EDUC.TEC.SUMAPAZ SED IV
+    CUALAMANA: CUALAMANA
+    CHIMBI: CHIMBI
+    INHALY: INHALY
+    VEREDA GUACAMAYAS: VEREDA GUACAMAYAS
+    Otro / No recuerda: otro
+P04_rumbo_municipio:
+  index: 4
+  type: mc
+  label: []
+  label_html: []
+  options:
+    Buen camino: '1'
+    Mal camino: '2'
+    NS/NR: '99'
+P06_continuidad_cambio:
+  index: 5
+  type: mc
+  label: []
+  label_html: []
+  options:
+    Continuar línea actual: '1'
+    Ajustes menores: '2'
+    Cambio total de rumbo: '3'
+    NS/NR: '99'
+P08_intencion_voto:
+  index: 6
+  type: mc
+  label: []
+  label_html: []
+  options:
+    Precandidato Alcaldía 3: cand_03
+    Precandidato Alcaldía 2: cand_02
+    Precandidato Alcaldía 1: cand_01
+    Voto en blanco: '90'
+    Ninguno: '91'
+    Aún no decide: '99'
+P10_gestion_alcalde:
+  index: 7
+  type: mc_buttons
+  label: []
+  label_html: []
+  options:
+    '1': '1'
+    '2': '2'
+    '3': '3'
+    '4': '4'
+    '5': '5'
+    NS/NR: '99'
+P12_imagen_concejo:
+  index: 8
+  type: mc
+  label: []
+  label_html: []
+  options:
+    Favorable: '1'
+    Desfavorable: '2'
+    No sabe qué hace el Concejo: '99'
+P13_recordacion_concejal:
+  index: 9
+  type: select
+  label: []
+  label_html: []
+  options:
+    Ninguno / No recuerda: '0'
+    JOHN ANDERSSON PERILLA GUTIERREZ: conc_01
+    ALEXANDER CUBILLOS LEAL: conc_02
+    GUILLERMO ANTONIO CARDENAS RODRIGUEZ: conc_03
+    KEVIN DARIO JARABA OYOLA: conc_04
+    BLANCA JULIETH BEJARANO PERILLA: conc_05
+    CAMILO ANDRES SALAS BARRETO: conc_06
+    JORGE HERNANDO OLAYA ORDOÑEZ: conc_07
+    JUAN CAMILO ARIAS RUBIO: conc_08
+    CARLOS MAURICIO CALDERON BOTELLO: conc_09
+    KARENH LISSETH SILVA DUARTE: conc_10
+    OSCAR STEVEN ARIAS NAVARRO: conc_11
+    MARCOLINO PALACIOS ESPITIA: conc_12
+    ELIZABETH RINCON BETANCOURT: conc_13
+P14_nbi_vivienda:
+  index: 10
+  type: mc
+  label: []
+  label_html: []
+  options:
+    Baldosa/cemento y bloque/ladrillo: '0'
+    Pisos en tierra o paredes en tabla/zinc: '1'
+P15_nbi_servicios:
+  index: 11
+  type: mc_multiple
+  label: []
+  label_html: []
+  options:
+    Acueducto: acueducto
+    Alcantarillado/pozo séptico: alcantarillado
+    Energía: energia
+    Basuras: basuras
+P16A_personas:
+  index: 12
+  type: text
+  label: []
+  label_html: []
+P16B_cuartos:
+  index: 13
+  type: text
+  label: []
+  label_html: []
+P18A_ocupados:
+  index: 14
+  type: text
+  label: []
+  label_html: []
+P18B_educacion_jefe:
+  index: 15
+  type: mc
+  label: []
+  label_html: []
+  options:
+    Ninguno o primaria incompleta: '1'
+    Primaria completa o bachillerato: '2'
+    Técnico o universitario: '3'
+P17_nbi_inasistencia:
+  index: 16
+  type: mc
+  label: []
+  label_html: []
+  options:
+    'No': '0'
+    Sí: '1'
+P19_sexo:
+  index: 17
+  type: mc
+  label: []
+  label_html: []
+  options:
+    Hombre: '1'
+    Mujer: '2'
+P20_edad:
+  index: 18
+  type: text
+  label: []
+  label_html: []
+

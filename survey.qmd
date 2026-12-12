@@ -16,6 +16,21 @@ MUNICIPIO_ACTIVO <- "Melgar"
 territorios <- read_csv("config/territorios.csv", show_col_types = FALSE) |> filter(municipio == MUNICIPIO_ACTIVO)
 actores <- read_csv("config/actores_politicos.csv", show_col_types = FALSE) |> filter(municipio == MUNICIPIO_ACTIVO, activo == 1)
 candidatos_alcaldia <- actores |> filter(cargo == "Alcaldia") |> slice_sample(prop = 1)
+
+opciones_cand <- setNames(
+  candidatos_alcaldia$id_actor,
+  paste0(
+    "<div class='card-cand'><img src='www/",
+    candidatos_alcaldia$archivo_foto,
+    "'><b>",
+    candidatos_alcaldia$nombre_mostrar,
+    "</b></div>"
+  )
+)
+
+fotos_www <- list.files("www")
+foto_otro <- grep("^otro\\.", fotos_www, ignore.case = TRUE, value = TRUE)
+foto_otro <- if (length(foto_otro) > 0) foto_otro[1] else "otro.jpeg"
 ```
 
 ```{=html}
@@ -60,19 +75,13 @@ sd_question(
   label = "6. Si las elecciones a la Alcaldía fueran este domingo, ¿por cuál votaría?",
   option = c(
     opciones_cand,
-    setNames("88", "<div class='card-cand'><img src='www/otro.jpeg'><b>Otro</b></div>"),
+    setNames("88", paste0("<div class='card-cand'><img src='www/", foto_otro, "'><b>Otro</b></div>")),
     "Voto en blanco" = "90",
     "Ninguno" = "91",
     "Aún no decide" = "99"
   )
 )
-
-sd_question(
-  id = "P08_otro_nombre",
-  type = "text",
-  label = "6a. ¿Por cuál otro candidato(a) votaría?"
-)
-
+sd_question(id = "P08_otro_nombre", type = "text", label = "6a. ¿Por cuál otro candidato(a) votaría?")
 sd_next(next_page = "pag_gestion")
 ```
 :::
@@ -133,14 +142,14 @@ db <- tryCatch({
   if (Sys.getenv("SUPABASE_HOST") == "") {
     sd_db_connect(ignore = TRUE)
   } else {
-    sd_db_connect(
-      host = Sys.getenv("SUPABASE_HOST"),
-      dbname = "postgres",
-      port = "5432",
-      user = Sys.getenv("SUPABASE_USER", unset = "postgres.etotzfwjpuwacrgpcmya"),
-      password = Sys.getenv("SUPABASE_PASS"),
-      table = "respuestas_tolima"
+    Sys.setenv(
+      SD_HOST = Sys.getenv("SUPABASE_HOST"),
+      SD_DBNAME = "postgres",
+      SD_PORT = "5432",
+      SD_USER = Sys.getenv("SUPABASE_USER", unset = "postgres.etotzfwjpuwacrgpcmya"),
+      SD_PASSWORD = Sys.getenv("SUPABASE_PASS")
     )
+    sd_db_connect(table = "respuestas_tolima")
   }
 }, error = function(e) {
   message("ERROR CONEXION SUPABASE: ", conditionMessage(e))

@@ -255,20 +255,50 @@ document.addEventListener("DOMContentLoaded", function() {
 <div class="shiny-options-group">
 <div class="radio">
 <label>
-<input type="radio" name="P08_intencion_voto" value="cand_03">
-<span><div class="card-cand"><img src="www/fotos/cand_03.webp"><b>Precandidato Alcaldía 3</b></div></span>
+<input type="radio" name="P08_intencion_voto" value="ALC_01">
+<span><div class="card-cand"><img src="www/camilo_salas.jpeg"><b>Camilo Salas</b></div></span>
 </label>
 </div>
 <div class="radio">
 <label>
-<input type="radio" name="P08_intencion_voto" value="cand_02">
-<span><div class="card-cand"><img src="www/fotos/cand_02.webp"><b>Precandidato Alcaldía 2</b></div></span>
+<input type="radio" name="P08_intencion_voto" value="ALC_06">
+<span><div class="card-cand"><img src="www/wolfgan_schellenbach.jpeg"><b>Wolfan Schellenbach</b></div></span>
 </label>
 </div>
 <div class="radio">
 <label>
-<input type="radio" name="P08_intencion_voto" value="cand_01">
-<span><div class="card-cand"><img src="www/fotos/cand_01.webp"><b>Precandidato Alcaldía 1</b></div></span>
+<input type="radio" name="P08_intencion_voto" value="ALC_07">
+<span><div class="card-cand"><img src="www/edgar_rubiano.jpeg"><b>Edgar Rubiano</b></div></span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="P08_intencion_voto" value="ALC_04">
+<span><div class="card-cand"><img src="www/agustin_manrique.jpeg"><b>Agustín Manrique</b></div></span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="P08_intencion_voto" value="ALC_05">
+<span><div class="card-cand"><img src="www/pilar_rojas.jpeg"><b>Pilar Rojas</b></div></span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="P08_intencion_voto" value="ALC_03">
+<span><div class="card-cand"><img src="www/yolanda_perez.jpeg"><b>Yolanda Pérez</b></div></span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="P08_intencion_voto" value="ALC_02">
+<span><div class="card-cand"><img src="www/gentil_gomez.jpeg"><b>Gentil Gómez</b></div></span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="P08_intencion_voto" value="88">
+<span><div class="card-cand"><img src="www/otro.jpeg"><b>Otro</b></div></span>
 </label>
 </div>
 <div class="radio">
@@ -290,6 +320,16 @@ document.addEventListener("DOMContentLoaded", function() {
 </label>
 </div>
 </div>
+</div>
+<span class="hidden-asterisk">*</span>
+</div>
+</div>
+<div class="cell-output-display">
+<div id="container-P08_otro_nombre" data-question-id="P08_otro_nombre" class="question-container" style="width: 100%;" oninput="Shiny.setInputValue('P08_otro_nombre_interacted', true, {priority: 'event'});" onclick="Shiny.setInputValue('P08_otro_nombre_interacted', true, {priority: 'event'});">
+<div class="form-group shiny-input-container">
+<label class="control-label" id="P08_otro_nombre-label" for="P08_otro_nombre"><p>6a. ¿Por cuál otro candidato(a) votaría?</p>
+</label>
+<input id="P08_otro_nombre" type="text" class="shiny-input-text form-control" value="" data-update-on="change">
 </div>
 <span class="hidden-asterisk">*</span>
 </div>
@@ -651,10 +691,26 @@ MUNICIPIO_ACTIVO <- "Melgar"
 territorios <- read_csv("config/territorios.csv", show_col_types = FALSE) |> filter(municipio == MUNICIPIO_ACTIVO)
 actores <- read_csv("config/actores_politicos.csv", show_col_types = FALSE) |> filter(municipio == MUNICIPIO_ACTIVO, activo == 1)
 candidatos_alcaldia <- actores |> filter(cargo == "Alcaldia") |> slice_sample(prop = 1)
+
+opciones_cand <- setNames(
+  candidatos_alcaldia$id_actor,
+  paste0(
+    "<div class='card-cand'><img src='www/",
+    candidatos_alcaldia$archivo_foto,
+    "'><b>",
+    candidatos_alcaldia$nombre_mostrar,
+    "<\u002fb><\u002fdiv>"
+  )
+)
+
+fotos_www <- list.files("www")
+foto_otro <- grep("^otro\\.", fotos_www, ignore.case = TRUE, value = TRUE)
+foto_otro <- if (length(foto_otro) > 0) foto_otro[1] else "otro.jpeg"
 </script>
  
 <script type="application/shiny-prerendered" data-context="server">
 sd_skip_if(input$P01_vota_municipio == "2" ~ "pag_fin_no_vota")
+sd_show_if(input$P08_intencion_voto == "88" ~ "P08_otro_nombre")
 
 observe({
   if (!is.null(input$gps_lat)) sd_store_value(input$gps_lat, "gps_lat")
@@ -670,14 +726,14 @@ db <- tryCatch({
   if (Sys.getenv("SUPABASE_HOST") == "") {
     sd_db_connect(ignore = TRUE)
   } else {
-    sd_db_connect(
-      host = Sys.getenv("SUPABASE_HOST"),
-      dbname = "postgres",
-      port = "5432",
-      user = Sys.getenv("SUPABASE_USER", unset = "postgres.etotzfwjpuwacrgpcmya"),
-      password = Sys.getenv("SUPABASE_PASS"),
-      table = "respuestas_tolima"
+    Sys.setenv(
+      SD_HOST = Sys.getenv("SUPABASE_HOST"),
+      SD_DBNAME = "postgres",
+      SD_PORT = "5432",
+      SD_USER = Sys.getenv("SUPABASE_USER", unset = "postgres.etotzfwjpuwacrgpcmya"),
+      SD_PASSWORD = Sys.getenv("SUPABASE_PASS")
     )
+    sd_db_connect(table = "respuestas_tolima")
   }
 }, error = function(e) {
   message("ERROR CONEXION SUPABASE: ", conditionMessage(e))
