@@ -66,12 +66,12 @@ P08_intencion_voto:
   label_html: []
   options:
     Camilo Salas: ALC_01
-    Wolfan Schellenbach: ALC_06
     Edgar Rubiano: ALC_07
-    Agustín Manrique: ALC_04
     Pilar Rojas: ALC_05
-    Yolanda Pérez: ALC_03
     Gentil Gómez: ALC_02
+    Yolanda Pérez: ALC_03
+    Agustín Manrique: ALC_04
+    Wolfan Schellenbach: ALC_06
     Otro: '88'
     Voto en blanco: '90'
     Ninguno: '91'

@@ -8,8 +8,9 @@ execute:
 server: shiny
 ---
 
-```{r}
+```{r, echo=FALSE, warning=FALSE, message=FALSE}
 #| context: setup
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE)
 suppressPackageStartupMessages(library(surveydown))
 suppressPackageStartupMessages(library(dplyr))
 suppressPackageStartupMessages(library(readr))

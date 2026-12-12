@@ -267,8 +267,14 @@ document.addEventListener("DOMContentLoaded", function() {
 </div>
 <div class="radio">
 <label>
-<input type="radio" name="P08_intencion_voto" value="ALC_04">
-<span><div class="card-cand"><img src="www/agustin_manrique.jpeg"><b>Agustín Manrique</b></div></span>
+<input type="radio" name="P08_intencion_voto" value="ALC_03">
+<span><div class="card-cand"><img src="www/yolanda_perez.jpeg"><b>Yolanda Pérez</b></div></span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="P08_intencion_voto" value="ALC_05">
+<span><div class="card-cand"><img src="www/pilar_rojas.jpeg"><b>Pilar Rojas</b></div></span>
 </label>
 </div>
 <div class="radio">
@@ -279,20 +285,14 @@ document.addEventListener("DOMContentLoaded", function() {
 </div>
 <div class="radio">
 <label>
-<input type="radio" name="P08_intencion_voto" value="ALC_03">
-<span><div class="card-cand"><img src="www/yolanda_perez.jpeg"><b>Yolanda Pérez</b></div></span>
+<input type="radio" name="P08_intencion_voto" value="ALC_04">
+<span><div class="card-cand"><img src="www/agustin_manrique.jpeg"><b>Agustín Manrique</b></div></span>
 </label>
 </div>
 <div class="radio">
 <label>
 <input type="radio" name="P08_intencion_voto" value="ALC_01">
 <span><div class="card-cand"><img src="www/camilo_salas.jpeg"><b>Camilo Salas</b></div></span>
-</label>
-</div>
-<div class="radio">
-<label>
-<input type="radio" name="P08_intencion_voto" value="ALC_05">
-<span><div class="card-cand"><img src="www/pilar_rojas.jpeg"><b>Pilar Rojas</b></div></span>
 </label>
 </div>
 <div class="radio">
@@ -683,9 +683,10 @@ NS/NR
 </div>
 <p>
 <script type="application/shiny-prerendered" data-context="server-start">
-library(surveydown)
-library(dplyr)
-library(readr)
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE)
+suppressPackageStartupMessages(library(surveydown))
+suppressPackageStartupMessages(library(dplyr))
+suppressPackageStartupMessages(library(readr))
 
 MUNICIPIO_ACTIVO <- "Melgar"
 territorios <- read_csv("config/territorios.csv", show_col_types = FALSE) |> filter(municipio == MUNICIPIO_ACTIVO)
