@@ -14,16 +14,82 @@ P02_sector_residencia:
   label: []
   label_html: []
   options:
-    Centro: Centro
-    Versalles: Versalles
-    La Laguna: La Laguna
-    Rojas Pinilla: Rojas Pinilla
-    Icacal: Icacal
-    Sicomoro / Galán: Sicomoro / Galán
-    Corredor Suburbano (Vía Carmen / Boquerón): Corredor Suburbano (Vía Carmen / Boquerón)
-    Vereda Chimbi: Vereda Chimbi
-    Vereda Cualamaná: Vereda Cualamaná
-    Vereda Alto de la Palma / Otras Veredas: Vereda Alto de la Palma / Otras Veredas
+    '[Cuadrante 1] Las Vegas': Las Vegas
+    '[Cuadrante 1] Centro (Cra 21 a Cra 28 con Calle 8)': Centro (Cra 21 a Cra 28
+      con Calle 8)
+    '[Cuadrante 2] Av. 7 (Calle 6 y 7 hasta El Salero)': Av. 7 (Calle 6 y 7 hasta
+      El Salero)
+    '[Cuadrante 2] Vereda El Salero': Vereda El Salero
+    '[Cuadrante 2] La Florida': La Florida
+    '[Cuadrante 2] Dallas': Dallas
+    '[Cuadrante 2] Los Arrayanes': Los Arrayanes
+    '[Cuadrante 2] La María': La María
+    '[Cuadrante 2] Villa Carmenza': Villa Carmenza
+    '[Cuadrante 2] Juan de Dios': Juan de Dios
+    '[Cuadrante 2] San Bernardo': San Bernardo
+    '[Cuadrante 2] Cámbulos': Cámbulos
+    '[Cuadrante 2] 17 de Enero': 17 de Enero
+    '[Cuadrante 2] Villa Huertas': Villa Huertas
+    '[Cuadrante 2] Villa de Recreo': Villa de Recreo
+    '[Cuadrante 2] Icacal': Icacal
+    '[Cuadrante 3] Condominio Verde Sol': Condominio Verde Sol
+    '[Cuadrante 3] Caracolí': Caracolí
+    '[Cuadrante 3] El Portal': El Portal
+    '[Cuadrante 3] Campo Hermoso': Campo Hermoso
+    '[Cuadrante 3] Valle de los Lanceros': Valle de los Lanceros
+    '[Cuadrante 3] Río Bonito': Río Bonito
+    '[Cuadrante 3] Vía Carmen de Apicalá / Colinas de Malanta': Vía Carmen de Apicalá
+      / Colinas de Malanta
+    '[Cuadrante 4] Yajaira': Yajaira
+    '[Cuadrante 4] Edén': Edén
+    '[Cuadrante 4] Alameda': Alameda
+    '[Cuadrante 4] Santa Ana': Santa Ana
+    '[Cuadrante 4] Sector Colegio Gabriel Mistral': Sector Colegio Gabriel Mistral
+    '[Cuadrante 4] El Progreso': El Progreso
+    '[Cuadrante 4] Colina': Colina
+    '[Cuadrante 4] Acapulco': Acapulco
+    '[Cuadrante 4] Las Brisas': Las Brisas
+    '[Cuadrante 4] Rojas Pinilla': Rojas Pinilla
+    '[Cuadrante 4] Mirador': Mirador
+    '[Cuadrante 4] La Laguna': La Laguna
+    '[Cuadrante 4] Balso': Balso
+    '[Cuadrante 4] Salida Vereda Guacamayos': Salida Vereda Guacamayos
+    '[Cuadrante 4] Madroñala': Madroñala
+    '[Cuadrante 4] Huertas': Huertas
+    '[Cuadrante 4] Sector Hospital': Sector Hospital
+    '[Cuadrante 4] Cementerio Galán': Cementerio Galán
+    '[Cuadrante 4] La Paz': La Paz
+    '[Cuadrante 4] Limonar': Limonar
+    '[Cuadrante 5] El Bosque': El Bosque
+    '[Cuadrante 5] La Herradura 1 y 2': La Herradura 1 y 2
+    '[Cuadrante 5] Selva Morado': Selva Morado
+    '[Cuadrante 5] Valle Verde': Valle Verde
+    '[Cuadrante 5] San Miguel': San Miguel
+    '[Cuadrante 5] Arco Iris': Arco Iris
+    '[Cuadrante 5] Villas de Melgar': Villas de Melgar
+    '[Cuadrante 5] Santa Bárbara': Santa Bárbara
+    '[Cuadrante 5] Esperanza': Esperanza
+    '[Cuadrante 5] Sultana': Sultana
+    '[Cuadrante 5] Villa Luisa': Villa Luisa
+    '[Cuadrante 5] Vía Icononzo / Alto de la Cruz': Vía Icononzo / Alto de la Cruz
+    '[Cuadrante 6] Versalles': Versalles
+    '[Cuadrante 6] Eje Cra 21 hasta Calle 8': Eje Cra 21 hasta Calle 8
+    '[Cuadrante 6] Eje Cra 15 hasta Zoológico Cafam': Eje Cra 15 hasta Zoológico Cafam
+    '[Cuadrante 7] Sicomoro': Sicomoro
+    '[Cuadrante 7] Resacas': Resacas
+    '[Cuadrante 7] Alfonso López': Alfonso López
+    '[Cuadrante 7] La Estrella 2': La Estrella 2
+    '[Cuadrante 7] Arcosanti': Arcosanti
+    '[Cuadrante 7] Villa Alexandra': Villa Alexandra
+    '[Cuadrante 7] Terra Nova': Terra Nova
+    '[Cuadrante 7] Bahía Barú': Bahía Barú
+    '[Cuadrante 7] Ibiza': Ibiza
+    '[Zona 8] Vereda Chimbí': Vereda Chimbí
+    '[Zona 8] Vereda La Cajita': Vereda La Cajita
+    '[Zona 8] Vereda Boquerón': Vereda Boquerón
+    '[Zona 8] Vereda El Águila': Vereda El Águila
+    '[Zona 8] Vereda Cualamaná': Vereda Cualamaná
+    '[Zona 8] Otra vereda rural': Otra vereda rural
 P03_puesto_votacion:
   index: 3
   type: select
@@ -31,14 +97,6 @@ P03_puesto_votacion:
   label_html: []
   options:
     INST.EDUC.TEC.SUMAPAZ SED 1 P: INST.EDUC.TEC.SUMAPAZ SED 1 P
-    IE SUMAPAZ SD GABRIELA MISTRAL: IE SUMAPAZ SD GABRIELA MISTRAL
-    IE TEC SUMAPAZ SD SANTA CLARA: IE TEC SUMAPAZ SD SANTA CLARA
-    INST.EDUC.TEC.SUMAPAZ SED 17: INST.EDUC.TEC.SUMAPAZ SED 17
-    INST.EDUC.TEC.SUMAPAZ SED IV: INST.EDUC.TEC.SUMAPAZ SED IV
-    CUALAMANA: CUALAMANA
-    CHIMBI: CHIMBI
-    INHALY: INHALY
-    VEREDA GUACAMAYAS: VEREDA GUACAMAYAS
     Otro / No recuerda: otro
 P04_rumbo_municipio:
   index: 4
@@ -65,13 +123,13 @@ P08_intencion_voto:
   label: []
   label_html: []
   options:
-    Camilo Salas: ALC_01
-    Edgar Rubiano: ALC_07
-    Pilar Rojas: ALC_05
-    Gentil Gómez: ALC_02
     Yolanda Pérez: ALC_03
     Agustín Manrique: ALC_04
+    Pilar Rojas: ALC_05
+    Gentil Gómez: ALC_02
     Wolfan Schellenbach: ALC_06
+    Edgar Rubiano: ALC_07
+    Camilo Salas: ALC_01
     Otro: '88'
     Voto en blanco: '90'
     Ninguno: '91'
