@@ -369,7 +369,7 @@ Este estudio aplica únicamente para ciudadanos inscritos para votar en el munic
 #| context: server
 sd_skip_if(input$P01_vota_municipio == "2" ~ "pag_fin_no_vota")
 sd_show_if(input$P08_intencion_voto == "88" ~ "P08_otro_nombre")
-sd_show_if(input$P13_recordacion_concejal != "0" ~ "P13B_gestion_concejal")
+sd_show_if(!is.null(input$P13_recordacion_concejal) && nzchar(input$P13_recordacion_concejal) && input$P13_recordacion_concejal != "0" ~ "P13B_gestion_concejal")
 
 # 1. Guardar cuadrante territorial automáticamente
 observe({
