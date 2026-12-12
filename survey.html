@@ -69,6 +69,10 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)">
+<link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin="">
+<link href="[https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap](https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap)" rel="stylesheet">
+
 <script>
 document.addEventListener("DOMContentLoaded", function() {
   if ("geolocation" in navigator) {
@@ -82,11 +86,180 @@ document.addEventListener("DOMContentLoaded", function() {
   }
 });
 </script>
+
 <style>
-.card-cand { display: flex; align-items: center; gap: 12px; padding: 4px; }
-.card-cand img { width: 58px; height: 58px; object-fit: cover; border-radius: 50%; border: 2px solid #ccc; }
+:root {
+  --primario: #0F2C59;
+  --primario-claro: #1E4B8F;
+  --acento: #C59B27;
+  --fondo: #F1F5F9;
+  --tarjeta: #FFFFFF;
+  --texto: #1E293B;
+  --borde: #CBD5E1;
+}
+
+body {
+  background-color: var(--fondo) !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  color: var(--texto) !important;
+  padding-bottom: 40px;
+}
+
+h1.title { display: none !important; }
+
+.header-institucional {
+  background: linear-gradient(135deg, var(--primario) 0%, var(--primario-claro) 100%);
+  color: #FFFFFF;
+  padding: 22px 24px;
+  border-radius: 14px;
+  margin: 16px auto 20px auto;
+  max-width: 720px;
+  box-shadow: 0 10px 25px -5px rgba(15, 44, 89, 0.25);
+  border-bottom: 4px solid var(--acento);
+}
+.header-institucional .badge-estudio {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.16);
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.header-institucional h2 {
+  margin: 0 0 6px 0;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+.header-institucional p {
+  margin: 0;
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+.sd-page {
+  background: var(--tarjeta);
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 26px 24px;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  border: 1px solid #E2E8F0;
+}
+
+.sd-page h3 {
+  color: var(--primario);
+  font-weight: 700;
+  font-size: 1.2rem;
+  border-bottom: 2px solid #E2E8F0;
+  padding-bottom: 10px;
+  margin-bottom: 18px;
+}
+
+.paso-indicador {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--primario-claro);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-bottom: 4px;
+}
+
+.control-label, label {
+  font-weight: 600 !important;
+  color: #0F172A !important;
+  font-size: 0.98rem !important;
+  margin-bottom: 8px !important;
+}
+
+.radio, .checkbox {
+  background: #F8FAFC;
+  border: 1.5px solid var(--borde);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 8px;
+  transition: all 0.18s ease;
+}
+.radio:hover, .checkbox:hover {
+  border-color: var(--primario-claro);
+  background: #EFF6FF;
+}
+
+/* Cuadrícula visual de candidatos en P08 */
+#P08_intencion_voto .shiny-options-group {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+@media (max-width: 540px) {
+  #P08_intencion_voto .shiny-options-group {
+    grid-template-columns: 1fr;
+  }
+}
+#P08_intencion_voto .radio {
+  margin-bottom: 0;
+  display: flex;
+  align-items: center;
+  padding: 10px 12px;
+}
+
+.card-cand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.card-cand img {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2.5px solid var(--primario);
+  flex-shrink: 0;
+}
+.card-cand span {
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: #0F172A;
+  line-height: 1.25;
+}
+
+/* Botón principal de avance */
+.sd-next-btn, button[id*="next"] {
+  background-color: var(--primario) !important;
+  border-color: var(--primario) !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+  font-size: 1rem !important;
+  padding: 12px 24px !important;
+  border-radius: 10px !important;
+  width: 100%;
+  margin-top: 14px;
+  box-shadow: 0 4px 12px rgba(15, 44, 89, 0.2);
+}
+.sd-next-btn:hover, button[id*="next"]:hover {
+  background-color: var(--primario-claro) !important;
+}
+
+.nota-habeas {
+  margin-top: 16px;
+  font-size: 0.75rem;
+  color: #64748B;
+  text-align: center;
+}
 </style>
+
+<div class="header-institucional">
+  <div class="badge-estudio">Estudio de Opinión y Condiciones de Vida • 2026</div>
+  <h2 class="anchored">Observatorio Ciudadano — Melgar, Tolima</h2>
+  <p>Encuesta confidencial sobre percepción municipal, intención de voto y condiciones del hogar.</p>
+</div>
 <div id="pag_filtro" class="sd-page">
+<div class="paso-indicador">
+Paso 1 de 4 • Cobertura Territorial
+</div>
 <section id="ubicación-y-registro-electoral" class="level3">
 <h3 class="anchored" data-anchor-id="ubicación-y-registro-electoral">Ubicación y Registro Electoral</h3>
 <div class="cell">
@@ -124,16 +297,79 @@ document.addEventListener("DOMContentLoaded", function() {
 </label>
 <div>
 <select id="P02_sector_residencia" class="shiny-input-select"><option value="">Choose an option...</option>
-<option value="Centro">Centro</option>
-<option value="Versalles">Versalles</option>
-<option value="La Laguna">La Laguna</option>
-<option value="Rojas Pinilla">Rojas Pinilla</option>
-<option value="Icacal">Icacal</option>
-<option value="Sicomoro / Galán">Sicomoro / Galán</option>
-<option value="Corredor Suburbano (Vía Carmen / Boquerón)">Corredor Suburbano (Vía Carmen / Boquerón)</option>
-<option value="Vereda Chimbi">Vereda Chimbi</option>
-<option value="Vereda Cualamaná">Vereda Cualamaná</option>
-<option value="Vereda Alto de la Palma / Otras Veredas">Vereda Alto de la Palma / Otras Veredas</option></select>
+<option value="Las Vegas">[Zona 1] Las Vegas</option>
+<option value="Centro (Cra 21 a Cra 28 con Calle 8)">[Zona 1] Centro (Cra 21 a Cra 28 con Calle 8)</option>
+<option value="Av. 7 (Calle 6 y 7 hasta El Salero)">[Zona 2] Av. 7 (Calle 6 y 7 hasta El Salero)</option>
+<option value="Vereda El Salero">[Zona 2] Vereda El Salero</option>
+<option value="La Florida">[Zona 2] La Florida</option>
+<option value="Dallas">[Zona 2] Dallas</option>
+<option value="Los Arrayanes">[Zona 2] Los Arrayanes</option>
+<option value="La María">[Zona 2] La María</option>
+<option value="Villa Carmenza">[Zona 2] Villa Carmenza</option>
+<option value="Juan de Dios">[Zona 2] Juan de Dios</option>
+<option value="San Bernardo">[Zona 2] San Bernardo</option>
+<option value="Cámbulos">[Zona 2] Cámbulos</option>
+<option value="17 de Enero">[Zona 2] 17 de Enero</option>
+<option value="Villa Huertas">[Zona 2] Villa Huertas</option>
+<option value="Villa de Recreo">[Zona 2] Villa de Recreo</option>
+<option value="Icacal">[Zona 2] Icacal</option>
+<option value="Condominio Verde Sol">[Zona 3] Condominio Verde Sol</option>
+<option value="Caracolí">[Zona 3] Caracolí</option>
+<option value="El Portal">[Zona 3] El Portal</option>
+<option value="Campo Hermoso">[Zona 3] Campo Hermoso</option>
+<option value="Valle de los Lanceros">[Zona 3] Valle de los Lanceros</option>
+<option value="Río Bonito">[Zona 3] Río Bonito</option>
+<option value="Vía Carmen de Apicalá / Colinas de Malanta">[Zona 3] Vía Carmen de Apicalá / Colinas de Malanta</option>
+<option value="Yajaira">[Zona 4] Yajaira</option>
+<option value="Edén">[Zona 4] Edén</option>
+<option value="Alameda">[Zona 4] Alameda</option>
+<option value="Santa Ana">[Zona 4] Santa Ana</option>
+<option value="Sector Colegio Gabriel Mistral">[Zona 4] Sector Colegio Gabriel Mistral</option>
+<option value="El Progreso">[Zona 4] El Progreso</option>
+<option value="Colina">[Zona 4] Colina</option>
+<option value="Acapulco">[Zona 4] Acapulco</option>
+<option value="Las Brisas">[Zona 4] Las Brisas</option>
+<option value="Rojas Pinilla">[Zona 4] Rojas Pinilla</option>
+<option value="Mirador">[Zona 4] Mirador</option>
+<option value="La Laguna">[Zona 4] La Laguna</option>
+<option value="Balso">[Zona 4] Balso</option>
+<option value="Salida Vereda Guacamayos">[Zona 4] Salida Vereda Guacamayos</option>
+<option value="Madroñala">[Zona 4] Madroñala</option>
+<option value="Huertas">[Zona 4] Huertas</option>
+<option value="Sector Hospital">[Zona 4] Sector Hospital</option>
+<option value="Cementerio Galán">[Zona 4] Cementerio Galán</option>
+<option value="La Paz">[Zona 4] La Paz</option>
+<option value="Limonar">[Zona 4] Limonar</option>
+<option value="El Bosque">[Zona 5] El Bosque</option>
+<option value="La Herradura 1 y 2">[Zona 5] La Herradura 1 y 2</option>
+<option value="Selva Morado">[Zona 5] Selva Morado</option>
+<option value="Valle Verde">[Zona 5] Valle Verde</option>
+<option value="San Miguel">[Zona 5] San Miguel</option>
+<option value="Arco Iris">[Zona 5] Arco Iris</option>
+<option value="Villas de Melgar">[Zona 5] Villas de Melgar</option>
+<option value="Santa Bárbara">[Zona 5] Santa Bárbara</option>
+<option value="Esperanza">[Zona 5] Esperanza</option>
+<option value="Sultana">[Zona 5] Sultana</option>
+<option value="Villa Luisa">[Zona 5] Villa Luisa</option>
+<option value="Vía Icononzo / Alto de la Cruz">[Zona 5] Vía Icononzo / Alto de la Cruz</option>
+<option value="Versalles">[Zona 6] Versalles</option>
+<option value="Eje Cra 21 hasta Calle 8">[Zona 6] Eje Cra 21 hasta Calle 8</option>
+<option value="Eje Cra 15 hasta Zoológico Cafam">[Zona 6] Eje Cra 15 hasta Zoológico Cafam</option>
+<option value="Sicomoro">[Zona 7] Sicomoro</option>
+<option value="Resacas">[Zona 7] Resacas</option>
+<option value="Alfonso López">[Zona 7] Alfonso López</option>
+<option value="La Estrella 2">[Zona 7] La Estrella 2</option>
+<option value="Arcosanti">[Zona 7] Arcosanti</option>
+<option value="Villa Alexandra">[Zona 7] Villa Alexandra</option>
+<option value="Terra Nova">[Zona 7] Terra Nova</option>
+<option value="Bahía Barú">[Zona 7] Bahía Barú</option>
+<option value="Ibiza">[Zona 7] Ibiza</option>
+<option value="Vereda Chimbí">[Zona 8] Vereda Chimbí</option>
+<option value="Vereda La Cajita">[Zona 8] Vereda La Cajita</option>
+<option value="Vereda Boquerón">[Zona 8] Vereda Boquerón</option>
+<option value="Vereda El Águila">[Zona 8] Vereda El Águila</option>
+<option value="Vereda Cualamaná">[Zona 8] Vereda Cualamaná</option>
+<option value="Otra vereda rural">[Zona 8] Otra vereda rural</option></select>
 <script type="application/json" data-for="P02_sector_residencia">{"plugins":["selectize-plugin-a11y"]}</script>
 </div>
 </div>
@@ -150,14 +386,14 @@ document.addEventListener("DOMContentLoaded", function() {
 <div>
 <select id="P03_puesto_votacion" class="shiny-input-select"><option value="">Choose an option...</option>
 <option value="INST.EDUC.TEC.SUMAPAZ SED 1 P">INST.EDUC.TEC.SUMAPAZ SED 1 P</option>
-<option value="IE SUMAPAZ SD GABRIELA MISTRAL">IE SUMAPAZ SD GABRIELA MISTRAL</option>
-<option value="IE TEC SUMAPAZ SD SANTA CLARA">IE TEC SUMAPAZ SD SANTA CLARA</option>
-<option value="INST.EDUC.TEC.SUMAPAZ SED 17">INST.EDUC.TEC.SUMAPAZ SED 17</option>
-<option value="INST.EDUC.TEC.SUMAPAZ SED IV">INST.EDUC.TEC.SUMAPAZ SED IV</option>
-<option value="CUALAMANA">CUALAMANA</option>
-<option value="CHIMBI">CHIMBI</option>
-<option value="INHALY">INHALY</option>
-<option value="VEREDA GUACAMAYAS">VEREDA GUACAMAYAS</option>
+<option value="IE SUMAPAZ SD GABRIELA MISTRAL (B. LA COLINA)">IE SUMAPAZ SD GABRIELA MISTRAL (B. LA COLINA)</option>
+<option value="IE TEC SUMAPAZ SD SANTA CLARA (CLL 5 CRA 27 ESQ)">IE TEC SUMAPAZ SD SANTA CLARA (CLL 5 CRA 27 ESQ)</option>
+<option value="INST.EDUC.TEC.SUMAPAZ SED 17 (BR. 17 DE ENERO)">INST.EDUC.TEC.SUMAPAZ SED 17 (BR. 17 DE ENERO)</option>
+<option value="INST.EDUC.TEC.SUMAPAZ SED IV (BR. LA FLORIDA)">INST.EDUC.TEC.SUMAPAZ SED IV (BR. LA FLORIDA)</option>
+<option value="CUALAMANA - I.E. CUALAMANA">CUALAMANA - I.E. CUALAMANA</option>
+<option value="CHIMBI - I.E.T. GABRIELA MISTRAL SEDE CHIMBI">CHIMBI - I.E.T. GABRIELA MISTRAL SEDE CHIMBI</option>
+<option value="INHALY - I.E.T. GABRIELA MISTRAL SEDE INHALY">INHALY - I.E.T. GABRIELA MISTRAL SEDE INHALY</option>
+<option value="VEREDA GUACAMAYAS - I.E.T. GABRIELA MISTRAL">VEREDA GUACAMAYAS - I.E.T. GABRIELA MISTRAL</option>
 <option value="otro">Otro / No recuerda</option></select>
 <script type="application/json" data-for="P03_puesto_votacion">{"plugins":["selectize-plugin-a11y"]}</script>
 </div>
@@ -167,13 +403,19 @@ document.addEventListener("DOMContentLoaded", function() {
 </div>
 <div class="cell-output-display">
 <div data-next-page="pag_politica" style="margin-top: 1rem; margin-bottom: 0.5rem;">
-<button class="btn btn-default action-button sd-enter-button" id="page_id_next" onclick="Shiny.setInputValue('next_page', this.parentElement.getAttribute('data-next-page'));" style="display: block; margin: auto;" type="button"><span class="action-label">Next</span></button>
+<button class="btn btn-default action-button sd-enter-button" id="page_id_next" onclick="Shiny.setInputValue('next_page', this.parentElement.getAttribute('data-next-page'));" style="display: block; margin: auto;" type="button"><span class="action-label">Continuar a Percepción Política →</span></button>
 </div>
 </div>
+</div>
+<div class="nota-habeas">
+Sus respuestas son anónimas y protegidas bajo la Ley 1581 de 2012 (Habeas Data).
 </div>
 </section>
 </div>
 <div id="pag_politica" class="sd-page">
+<div class="paso-indicador">
+Paso 2 de 4 • Escenario Electoral
+</div>
 <section id="percepción-política-e-intención-de-voto" class="level3">
 <h3 class="anchored" data-anchor-id="percepción-política-e-intención-de-voto">Percepción Política e Intención de Voto</h3>
 <div class="cell">
@@ -255,50 +497,50 @@ document.addEventListener("DOMContentLoaded", function() {
 <div class="shiny-options-group">
 <div class="radio">
 <label>
-<input type="radio" name="P08_intencion_voto" value="ALC_01">
-<span><div class="card-cand"><img src="www/camilo_salas.jpeg"><b>Camilo Salas</b></div></span>
-</label>
-</div>
-<div class="radio">
-<label>
-<input type="radio" name="P08_intencion_voto" value="ALC_06">
-<span><div class="card-cand"><img src="www/wolfgan_schellenbach.jpeg"><b>Wolfan Schellenbach</b></div></span>
-</label>
-</div>
-<div class="radio">
-<label>
 <input type="radio" name="P08_intencion_voto" value="ALC_07">
-<span><div class="card-cand"><img src="www/edgar_rubiano.jpeg"><b>Edgar Rubiano</b></div></span>
-</label>
-</div>
-<div class="radio">
-<label>
-<input type="radio" name="P08_intencion_voto" value="ALC_04">
-<span><div class="card-cand"><img src="www/agustin_manrique.jpeg"><b>Agustín Manrique</b></div></span>
+<span><div class="card-cand"><img src="www/edgar_rubiano.jpeg"><span>Edgar Rubiano</span></div></span>
 </label>
 </div>
 <div class="radio">
 <label>
 <input type="radio" name="P08_intencion_voto" value="ALC_05">
-<span><div class="card-cand"><img src="www/pilar_rojas.jpeg"><b>Pilar Rojas</b></div></span>
+<span><div class="card-cand"><img src="www/pilar_rojas.jpeg"><span>Pilar Rojas</span></div></span>
 </label>
 </div>
 <div class="radio">
 <label>
-<input type="radio" name="P08_intencion_voto" value="ALC_03">
-<span><div class="card-cand"><img src="www/yolanda_perez.jpeg"><b>Yolanda Pérez</b></div></span>
+<input type="radio" name="P08_intencion_voto" value="ALC_01">
+<span><div class="card-cand"><img src="www/camilo_salas.jpeg"><span>Camilo Salas</span></div></span>
 </label>
 </div>
 <div class="radio">
 <label>
 <input type="radio" name="P08_intencion_voto" value="ALC_02">
-<span><div class="card-cand"><img src="www/gentil_gomez.jpeg"><b>Gentil Gómez</b></div></span>
+<span><div class="card-cand"><img src="www/gentil_gomez.jpeg"><span>Gentil Gómez</span></div></span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="P08_intencion_voto" value="ALC_04">
+<span><div class="card-cand"><img src="www/agustin_manrique.jpeg"><span>Agustín Manrique</span></div></span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="P08_intencion_voto" value="ALC_06">
+<span><div class="card-cand"><img src="www/wolfgan_schellenbach.jpeg"><span>Wolfan Schellenbach</span></div></span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="P08_intencion_voto" value="ALC_03">
+<span><div class="card-cand"><img src="www/yolanda_perez.jpeg"><span>Yolanda Pérez</span></div></span>
 </label>
 </div>
 <div class="radio">
 <label>
 <input type="radio" name="P08_intencion_voto" value="88">
-<span><div class="card-cand"><img src="www/otro.jpeg"><b>Otro</b></div></span>
+<span><div class="card-cand"><img src="www/otro.jpeg"><span>Otro candidato(a)</span></div></span>
 </label>
 </div>
 <div class="radio">
@@ -336,13 +578,16 @@ document.addEventListener("DOMContentLoaded", function() {
 </div>
 <div class="cell-output-display">
 <div data-next-page="pag_gestion" style="margin-top: 1rem; margin-bottom: 0.5rem;">
-<button class="btn btn-default action-button sd-enter-button" id="page_id_next" onclick="Shiny.setInputValue('next_page', this.parentElement.getAttribute('data-next-page'));" style="display: block; margin: auto;" type="button"><span class="action-label">Next</span></button>
+<button class="btn btn-default action-button sd-enter-button" id="page_id_next" onclick="Shiny.setInputValue('next_page', this.parentElement.getAttribute('data-next-page'));" style="display: block; margin: auto;" type="button"><span class="action-label">Continuar a Gestión Pública →</span></button>
 </div>
 </div>
 </div>
 </section>
 </div>
 <div id="pag_gestion" class="sd-page">
+<div class="paso-indicador">
+Paso 3 de 4 • Evaluación Institucional
+</div>
 <section id="evaluación-de-gestión-pública" class="level3">
 <h3 class="anchored" data-anchor-id="evaluación-de-gestión-pública">Evaluación de Gestión Pública</h3>
 <div class="cell">
@@ -439,19 +684,19 @@ NS/NR
 <div>
 <select id="P13_recordacion_concejal" class="shiny-input-select"><option value="">Choose an option...</option>
 <option value="0">Ninguno / No recuerda</option>
-<option value="conc_01">JOHN ANDERSSON PERILLA GUTIERREZ</option>
-<option value="conc_02">ALEXANDER CUBILLOS LEAL</option>
-<option value="conc_03">GUILLERMO ANTONIO CARDENAS RODRIGUEZ</option>
-<option value="conc_04">KEVIN DARIO JARABA OYOLA</option>
-<option value="conc_05">BLANCA JULIETH BEJARANO PERILLA</option>
-<option value="conc_06">CAMILO ANDRES SALAS BARRETO</option>
-<option value="conc_07">JORGE HERNANDO OLAYA ORDOÑEZ</option>
-<option value="conc_08">JUAN CAMILO ARIAS RUBIO</option>
-<option value="conc_09">CARLOS MAURICIO CALDERON BOTELLO</option>
-<option value="conc_10">KARENH LISSETH SILVA DUARTE</option>
-<option value="conc_11">OSCAR STEVEN ARIAS NAVARRO</option>
-<option value="conc_12">MARCOLINO PALACIOS ESPITIA</option>
-<option value="conc_13">ELIZABETH RINCON BETANCOURT</option></select>
+<option value="conc_01">Kevin Jaraba</option>
+<option value="conc_02">Julieth Bejarano</option>
+<option value="conc_03">Karen Silva</option>
+<option value="conc_04">Alex Cubillos</option>
+<option value="conc_05">Mauricio Calderón</option>
+<option value="conc_06">Jorge Olaya</option>
+<option value="conc_07">Jhon Perilla</option>
+<option value="conc_08">William Barragán</option>
+<option value="conc_09">Bairon Andrés Rodríguez</option>
+<option value="conc_10">Mauricio Cárdenas</option>
+<option value="conc_11">Johan Sebastián Barbosa</option>
+<option value="conc_12">Camilo Salas</option>
+<option value="conc_13">Camilo Arias</option></select>
 <script type="application/json" data-for="P13_recordacion_concejal">{"plugins":["selectize-plugin-a11y"]}</script>
 </div>
 </div>
@@ -459,72 +704,91 @@ NS/NR
 </div>
 </div>
 <div class="cell-output-display">
+<div id="container-P13B_gestion_concejal" data-question-id="P13B_gestion_concejal" class="question-container" style="width: 100%;" oninput="Shiny.setInputValue('P13B_gestion_concejal_interacted', true, {priority: 'event'});" onclick="Shiny.setInputValue('P13B_gestion_concejal_interacted', true, {priority: 'event'});">
+<div id="P13B_gestion_concejal" class="form-group shiny-input-radiogroup shiny-input-container" role="radiogroup" aria-labelledby="P13B_gestion_concejal-label">
+<label class="control-label" id="P13B_gestion_concejal-label" for="P13B_gestion_concejal"><p>9a. ¿Cómo califica la gestión de ese concejal en su barrio o vereda?</p>
+</label>
+<div class="shiny-options-group">
+<div class="radio">
+<label>
+<input type="radio" name="P13B_gestion_concejal" value="1">
+<span>Buena</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="P13B_gestion_concejal" value="2">
+<span>Regular</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="P13B_gestion_concejal" value="3">
+<span>Mala</span>
+</label>
+</div>
+</div>
+</div>
+<span class="hidden-asterisk">*</span>
+</div>
+</div>
+<div class="cell-output-display">
 <div data-next-page="pag_nbi" style="margin-top: 1rem; margin-bottom: 0.5rem;">
-<button class="btn btn-default action-button sd-enter-button" id="page_id_next" onclick="Shiny.setInputValue('next_page', this.parentElement.getAttribute('data-next-page'));" style="display: block; margin: auto;" type="button"><span class="action-label">Next</span></button>
+<button class="btn btn-default action-button sd-enter-button" id="page_id_next" onclick="Shiny.setInputValue('next_page', this.parentElement.getAttribute('data-next-page'));" style="display: block; margin: auto;" type="button"><span class="action-label">Continuar a Caracterización del Hogar →</span></button>
 </div>
 </div>
 </div>
 </section>
 </div>
 <div id="pag_nbi" class="sd-page">
-<section id="condiciones-de-vivienda-y-hogar-dane" class="level3">
-<h3 class="anchored" data-anchor-id="condiciones-de-vivienda-y-hogar-dane">Condiciones de Vivienda y Hogar (DANE)</h3>
+<div class="paso-indicador">
+Paso 4 de 4 • Agenda Sectorial y Perfil
+</div>
+<section id="prioridades-del-municipio-y-perfil-del-votante" class="level3">
+<h3 class="anchored" data-anchor-id="prioridades-del-municipio-y-perfil-del-votante">Prioridades del Municipio y Perfil del Votante</h3>
 <div class="cell">
 <div class="cell-output-display">
-<div id="container-P14_nbi_vivienda" data-question-id="P14_nbi_vivienda" class="question-container" style="width: 100%;" oninput="Shiny.setInputValue('P14_nbi_vivienda_interacted', true, {priority: 'event'});" onclick="Shiny.setInputValue('P14_nbi_vivienda_interacted', true, {priority: 'event'});">
-<div id="P14_nbi_vivienda" class="form-group shiny-input-radiogroup shiny-input-container" role="radiogroup" aria-labelledby="P14_nbi_vivienda-label">
-<label class="control-label" id="P14_nbi_vivienda-label" for="P14_nbi_vivienda"><ol start="10">
-<li>Material predominante de pisos y paredes de su vivienda:</li>
-</ol>
-</label>
-<div class="shiny-options-group">
-<div class="radio">
-<label>
-<input type="radio" name="P14_nbi_vivienda" value="0">
-<span>Baldosa/cemento y bloque/ladrillo</span>
-</label>
-</div>
-<div class="radio">
-<label>
-<input type="radio" name="P14_nbi_vivienda" value="1">
-<span>Pisos en tierra o paredes en tabla/zinc</span>
-</label>
-</div>
-</div>
-</div>
-<span class="hidden-asterisk">*</span>
-</div>
-</div>
-<div class="cell-output-display">
-<div id="container-P15_nbi_servicios" data-question-id="P15_nbi_servicios" class="question-container" style="width: 100%;" oninput="Shiny.setInputValue('P15_nbi_servicios_interacted', true, {priority: 'event'});" onclick="Shiny.setInputValue('P15_nbi_servicios_interacted', true, {priority: 'event'});">
-<div id="P15_nbi_servicios" class="form-group shiny-input-checkboxgroup shiny-input-container" role="group" aria-labelledby="P15_nbi_servicios-label">
-<label class="control-label" id="P15_nbi_servicios-label" for="P15_nbi_servicios"><ol start="11">
-<li>Servicios con los que cuenta su vivienda:</li>
+<div id="container-P14_problema_principal" data-question-id="P14_problema_principal" class="question-container" style="width: 100%;" oninput="Shiny.setInputValue('P14_problema_principal_interacted', true, {priority: 'event'});" onclick="Shiny.setInputValue('P14_problema_principal_interacted', true, {priority: 'event'});">
+<div id="P14_problema_principal" class="form-group shiny-input-checkboxgroup shiny-input-container" role="group" aria-labelledby="P14_problema_principal-label">
+<label class="control-label" id="P14_problema_principal-label" for="P14_problema_principal"><ol start="10">
+<li>De los siguientes temas, ¿cuáles son los 2 MÁS URGENTES que debe atender el próximo Alcalde? (Seleccione máximo 2):</li>
 </ol>
 </label>
 <div class="shiny-options-group">
 <div class="checkbox">
 <label>
-<input type="checkbox" name="P15_nbi_servicios" value="acueducto">
-<span>Acueducto</span>
+<input type="checkbox" name="P14_problema_principal" value="empleabilidad">
+<span>Empleabilidad y reactivación económica</span>
 </label>
 </div>
 <div class="checkbox">
 <label>
-<input type="checkbox" name="P15_nbi_servicios" value="alcantarillado">
-<span>Alcantarillado/pozo séptico</span>
+<input type="checkbox" name="P14_problema_principal" value="seguridad">
+<span>Seguridad y convivencia ciudadana</span>
 </label>
 </div>
 <div class="checkbox">
 <label>
-<input type="checkbox" name="P15_nbi_servicios" value="energia">
-<span>Energía</span>
+<input type="checkbox" name="P14_problema_principal" value="servicios_publicos">
+<span>Servicios públicos (agua, alcantarillado, basuras)</span>
 </label>
 </div>
 <div class="checkbox">
 <label>
-<input type="checkbox" name="P15_nbi_servicios" value="basuras">
-<span>Basuras</span>
+<input type="checkbox" name="P14_problema_principal" value="salud">
+<span>Salud y atención hospitalaria</span>
+</label>
+</div>
+<div class="checkbox">
+<label>
+<input type="checkbox" name="P14_problema_principal" value="educacion">
+<span>Educación y oportunidades para jóvenes</span>
+</label>
+</div>
+<div class="checkbox">
+<label>
+<input type="checkbox" name="P14_problema_principal" value="infraestructura">
+<span>Infraestructura vial y espacio público</span>
 </label>
 </div>
 </div>
@@ -533,65 +797,47 @@ NS/NR
 </div>
 </div>
 <div class="cell-output-display">
-<div id="container-P16A_personas" data-question-id="P16A_personas" class="question-container" style="width: 100%;" oninput="Shiny.setInputValue('P16A_personas_interacted', true, {priority: 'event'});" onclick="Shiny.setInputValue('P16A_personas_interacted', true, {priority: 'event'});">
-<div class="form-group shiny-input-container">
-<label class="control-label" id="P16A_personas-label" for="P16A_personas"><ol start="12">
-<li>¿Cuántas personas viven en este hogar?</li>
-</ol>
-</label>
-<input id="P16A_personas" type="text" class="shiny-input-text form-control sd-numeric" value="" data-update-on="change">
-</div>
-<span class="hidden-asterisk">*</span>
-</div>
-</div>
-<div class="cell-output-display">
-<div id="container-P16B_cuartos" data-question-id="P16B_cuartos" class="question-container" style="width: 100%;" oninput="Shiny.setInputValue('P16B_cuartos_interacted', true, {priority: 'event'});" onclick="Shiny.setInputValue('P16B_cuartos_interacted', true, {priority: 'event'});">
-<div class="form-group shiny-input-container">
-<label class="control-label" id="P16B_cuartos-label" for="P16B_cuartos"><ol start="13">
-<li>¿Cuántos cuartos usan para dormir?</li>
-</ol>
-</label>
-<input id="P16B_cuartos" type="text" class="shiny-input-text form-control sd-numeric" value="" data-update-on="change">
-</div>
-<span class="hidden-asterisk">*</span>
-</div>
-</div>
-<div class="cell-output-display">
-<div id="container-P18A_ocupados" data-question-id="P18A_ocupados" class="question-container" style="width: 100%;" oninput="Shiny.setInputValue('P18A_ocupados_interacted', true, {priority: 'event'});" onclick="Shiny.setInputValue('P18A_ocupados_interacted', true, {priority: 'event'});">
-<div class="form-group shiny-input-container">
-<label class="control-label" id="P18A_ocupados-label" for="P18A_ocupados"><ol start="14">
-<li>¿Cuántas personas del hogar trabajan?</li>
-</ol>
-</label>
-<input id="P18A_ocupados" type="text" class="shiny-input-text form-control sd-numeric" value="" data-update-on="change">
-</div>
-<span class="hidden-asterisk">*</span>
-</div>
-</div>
-<div class="cell-output-display">
-<div id="container-P18B_educacion_jefe" data-question-id="P18B_educacion_jefe" class="question-container" style="width: 100%;" oninput="Shiny.setInputValue('P18B_educacion_jefe_interacted', true, {priority: 'event'});" onclick="Shiny.setInputValue('P18B_educacion_jefe_interacted', true, {priority: 'event'});">
-<div id="P18B_educacion_jefe" class="form-group shiny-input-radiogroup shiny-input-container" role="radiogroup" aria-labelledby="P18B_educacion_jefe-label">
-<label class="control-label" id="P18B_educacion_jefe-label" for="P18B_educacion_jefe"><ol start="15">
-<li>Nivel educativo máximo del jefe(a) de hogar:</li>
+<div id="container-P15_falla_sector" data-question-id="P15_falla_sector" class="question-container" style="width: 100%;" oninput="Shiny.setInputValue('P15_falla_sector_interacted', true, {priority: 'event'});" onclick="Shiny.setInputValue('P15_falla_sector_interacted', true, {priority: 'event'});">
+<div id="P15_falla_sector" class="form-group shiny-input-radiogroup shiny-input-container" role="radiogroup" aria-labelledby="P15_falla_sector-label">
+<label class="control-label" id="P15_falla_sector-label" for="P15_falla_sector"><ol start="11">
+<li>Pensando específicamente en su barrio o vereda, ¿qué necesita intervención más rápida?</li>
 </ol>
 </label>
 <div class="shiny-options-group">
 <div class="radio">
 <label>
-<input type="radio" name="P18B_educacion_jefe" value="1">
-<span>Ninguno o primaria incompleta</span>
+<input type="radio" name="P15_falla_sector" value="seguridad_barrio">
+<span>Seguridad, presencia policial y alumbrado</span>
 </label>
 </div>
 <div class="radio">
 <label>
-<input type="radio" name="P18B_educacion_jefe" value="2">
-<span>Primaria completa o bachillerato</span>
+<input type="radio" name="P15_falla_sector" value="vias_barrio">
+<span>Arreglo de vías, calles o caminos veredales</span>
 </label>
 </div>
 <div class="radio">
 <label>
-<input type="radio" name="P18B_educacion_jefe" value="3">
-<span>Técnico o universitario</span>
+<input type="radio" name="P15_falla_sector" value="servicios_barrio">
+<span>Continuidad de agua, alcantarillado o aseo</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="P15_falla_sector" value="salud_barrio">
+<span>Acceso a puestos de salud o atención médica</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="P15_falla_sector" value="empleo_barrio">
+<span>Apoyo al empleo, comercio o turismo local</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="P15_falla_sector" value="educacion_barrio">
+<span>Infraestructura educativa o deportiva</span>
 </label>
 </div>
 </div>
@@ -600,23 +846,41 @@ NS/NR
 </div>
 </div>
 <div class="cell-output-display">
-<div id="container-P17_nbi_inasistencia" data-question-id="P17_nbi_inasistencia" class="question-container" style="width: 100%;" oninput="Shiny.setInputValue('P17_nbi_inasistencia_interacted', true, {priority: 'event'});" onclick="Shiny.setInputValue('P17_nbi_inasistencia_interacted', true, {priority: 'event'});">
-<div id="P17_nbi_inasistencia" class="form-group shiny-input-radiogroup shiny-input-container" role="radiogroup" aria-labelledby="P17_nbi_inasistencia-label">
-<label class="control-label" id="P17_nbi_inasistencia-label" for="P17_nbi_inasistencia"><ol start="16">
-<li>¿Hay niños entre 6 y 12 años en el hogar que NO asistan al colegio?</li>
+<div id="container-P16_estrato" data-question-id="P16_estrato" class="question-container" style="width: 100%;" oninput="Shiny.setInputValue('P16_estrato_interacted', true, {priority: 'event'});" onclick="Shiny.setInputValue('P16_estrato_interacted', true, {priority: 'event'});">
+<div id="P16_estrato" class="form-group shiny-input-radiogroup shiny-input-container" role="radiogroup" aria-labelledby="P16_estrato-label">
+<label class="control-label" id="P16_estrato-label" for="P16_estrato"><ol start="12">
+<li>¿Cuál es el estrato socioeconómico que figura en el recibo de energía de su vivienda?</li>
 </ol>
 </label>
 <div class="shiny-options-group">
 <div class="radio">
 <label>
-<input type="radio" name="P17_nbi_inasistencia" value="0">
-<span>No</span>
+<input type="radio" name="P16_estrato" value="1">
+<span>Estrato 1</span>
 </label>
 </div>
 <div class="radio">
 <label>
-<input type="radio" name="P17_nbi_inasistencia" value="1">
-<span>Sí</span>
+<input type="radio" name="P16_estrato" value="2">
+<span>Estrato 2</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="P16_estrato" value="3">
+<span>Estrato 3</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="P16_estrato" value="4">
+<span>Estrato 4 o más</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="P16_estrato" value="rural">
+<span>Zona rural / Sin estrato</span>
 </label>
 </div>
 </div>
@@ -625,22 +889,65 @@ NS/NR
 </div>
 </div>
 <div class="cell-output-display">
-<div id="container-P19_sexo" data-question-id="P19_sexo" class="question-container" style="width: 100%;" oninput="Shiny.setInputValue('P19_sexo_interacted', true, {priority: 'event'});" onclick="Shiny.setInputValue('P19_sexo_interacted', true, {priority: 'event'});">
-<div id="P19_sexo" class="form-group shiny-input-radiogroup shiny-input-container" role="radiogroup" aria-labelledby="P19_sexo-label">
-<label class="control-label" id="P19_sexo-label" for="P19_sexo"><ol start="17">
+<div id="container-P17_ocupacion" data-question-id="P17_ocupacion" class="question-container" style="width: 100%;" oninput="Shiny.setInputValue('P17_ocupacion_interacted', true, {priority: 'event'});" onclick="Shiny.setInputValue('P17_ocupacion_interacted', true, {priority: 'event'});">
+<div id="P17_ocupacion" class="form-group shiny-input-radiogroup shiny-input-container" role="radiogroup" aria-labelledby="P17_ocupacion-label">
+<label class="control-label" id="P17_ocupacion-label" for="P17_ocupacion"><ol start="13">
+<li>¿Cuál es su ocupación principal actualmente?</li>
+</ol>
+</label>
+<div class="shiny-options-group">
+<div class="radio">
+<label>
+<input type="radio" name="P17_ocupacion" value="empleado">
+<span>Empleado(a) formal</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="P17_ocupacion" value="independiente">
+<span>Independiente / comerciante</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="P17_ocupacion" value="informal">
+<span>Trabajo informal / por días</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="P17_ocupacion" value="pensionado">
+<span>Pensionado(a)</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="P17_ocupacion" value="hogar_est_desemp">
+<span>Hogar / Estudiante / Buscando empleo</span>
+</label>
+</div>
+</div>
+</div>
+<span class="hidden-asterisk">*</span>
+</div>
+</div>
+<div class="cell-output-display">
+<div id="container-P18_sexo" data-question-id="P18_sexo" class="question-container" style="width: 100%;" oninput="Shiny.setInputValue('P18_sexo_interacted', true, {priority: 'event'});" onclick="Shiny.setInputValue('P18_sexo_interacted', true, {priority: 'event'});">
+<div id="P18_sexo" class="form-group shiny-input-radiogroup shiny-input-container" role="radiogroup" aria-labelledby="P18_sexo-label">
+<label class="control-label" id="P18_sexo-label" for="P18_sexo"><ol start="14">
 <li>Sexo:</li>
 </ol>
 </label>
 <div class="shiny-options-group">
 <div class="radio">
 <label>
-<input type="radio" name="P19_sexo" value="1">
+<input type="radio" name="P18_sexo" value="1">
 <span>Hombre</span>
 </label>
 </div>
 <div class="radio">
 <label>
-<input type="radio" name="P19_sexo" value="2">
+<input type="radio" name="P18_sexo" value="2">
 <span>Mujer</span>
 </label>
 </div>
@@ -650,46 +957,82 @@ NS/NR
 </div>
 </div>
 <div class="cell-output-display">
-<div id="container-P20_edad" data-question-id="P20_edad" class="question-container" style="width: 100%;" oninput="Shiny.setInputValue('P20_edad_interacted', true, {priority: 'event'});" onclick="Shiny.setInputValue('P20_edad_interacted', true, {priority: 'event'});">
-<div class="form-group shiny-input-container">
-<label class="control-label" id="P20_edad-label" for="P20_edad"><ol start="18">
-<li>Edad cumplida:</li>
+<div id="container-P19_rango_edad" data-question-id="P19_rango_edad" class="question-container" style="width: 100%;" oninput="Shiny.setInputValue('P19_rango_edad_interacted', true, {priority: 'event'});" onclick="Shiny.setInputValue('P19_rango_edad_interacted', true, {priority: 'event'});">
+<div id="P19_rango_edad" class="form-group shiny-input-radiogroup shiny-input-container" role="radiogroup" aria-labelledby="P19_rango_edad-label">
+<label class="control-label" id="P19_rango_edad-label" for="P19_rango_edad"><ol start="15">
+<li>Rango de edad:</li>
 </ol>
 </label>
-<input id="P20_edad" type="text" class="shiny-input-text form-control sd-numeric" value="" data-update-on="change">
+<div class="shiny-options-group">
+<div class="radio">
+<label>
+<input type="radio" name="P19_rango_edad" value="18_25">
+<span>18 a 25 años</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="P19_rango_edad" value="26_40">
+<span>26 a 40 años</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="P19_rango_edad" value="41_59">
+<span>41 a 59 años</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="P19_rango_edad" value="60_mas">
+<span>60 años o más</span>
+</label>
+</div>
+</div>
 </div>
 <span class="hidden-asterisk">*</span>
 </div>
 </div>
 <div class="cell-output-display">
 <div data-next-page="pag_fin" style="margin-top: 1rem; margin-bottom: 0.5rem;">
-<button class="btn btn-default action-button sd-enter-button" id="page_id_next" onclick="Shiny.setInputValue('next_page', this.parentElement.getAttribute('data-next-page'));" style="display: block; margin: auto;" type="button"><span class="action-label">Finalizar y Enviar</span></button>
+<button class="btn btn-default action-button sd-enter-button" id="page_id_next" onclick="Shiny.setInputValue('next_page', this.parentElement.getAttribute('data-next-page'));" style="display: block; margin: auto;" type="button"><span class="action-label">✓ Finalizar y Enviar Encuesta</span></button>
 </div>
 </div>
 </div>
 </section>
 </div>
 <div id="pag_fin" class="sd-page">
-<section id="encuesta-finalizada" class="level3">
-<h3 class="anchored" data-anchor-id="encuesta-finalizada">¡Encuesta finalizada!</h3>
-<p>Sus respuestas han sido registradas correctamente. Muchas gracias por participar en el Observatorio Ciudadano de Melgar.</p>
+<section id="encuesta-registrada-con-éxito" class="level3">
+<h3 class="anchored" data-anchor-id="encuesta-registrada-con-éxito">✓ ¡Encuesta registrada con éxito!</h3>
+<p>Sus respuestas han sido almacenadas de forma segura. Muchas gracias por aportar al <strong>Observatorio Ciudadano de Melgar</strong>.</p>
 </section>
 </div>
 <div id="pag_fin_no_vota" class="sd-page">
 <section id="muchas-gracias-por-su-tiempo" class="level3">
 <h3 class="anchored" data-anchor-id="muchas-gracias-por-su-tiempo">Muchas gracias por su tiempo</h3>
-<p>Este estudio aplica únicamente para ciudadanos inscritos para votar en el municipio.</p>
+<p>Este estudio aplica únicamente para ciudadanos inscritos para votar en el municipio de Melgar.</p>
 </section>
 </div>
 <p>
 <script type="application/shiny-prerendered" data-context="server-start">
-library(surveydown)
-library(dplyr)
-library(readr)
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE)
+suppressPackageStartupMessages(library(surveydown))
+suppressPackageStartupMessages(library(dplyr))
+suppressPackageStartupMessages(library(readr))
 
 MUNICIPIO_ACTIVO <- "Melgar"
+LAT_CENTRO <- 4.2048
+LON_CENTRO <- -74.6408
+RADIO_MAX_KM <- 25
+
 territorios <- read_csv("config/territorios.csv", show_col_types = FALSE) |> filter(municipio == MUNICIPIO_ACTIVO)
 actores <- read_csv("config/actores_politicos.csv", show_col_types = FALSE) |> filter(municipio == MUNICIPIO_ACTIVO, activo == 1)
+enc_validos <- if (file.exists("config/encuestadores.csv")) {
+  read_csv("config/encuestadores.csv", show_col_types = FALSE) |> filter(activo == 1)
+} else {
+  data.frame(id_encuestador = "prueba_luis")
+}
+
 candidatos_alcaldia <- actores |> filter(cargo == "Alcaldia") |> slice_sample(prop = 1)
 
 opciones_cand <- setNames(
@@ -697,9 +1040,9 @@ opciones_cand <- setNames(
   paste0(
     "<div class='card-cand'><img src='www/",
     candidatos_alcaldia$archivo_foto,
-    "'><b>",
+    "'><span>",
     candidatos_alcaldia$nombre_mostrar,
-    "<\u002fb><\u002fdiv>"
+    "<\u002fspan><\u002fdiv>"
   )
 )
 
@@ -711,15 +1054,48 @@ foto_otro <- if (length(foto_otro) > 0) foto_otro[1] else "otro.jpeg"
 <script type="application/shiny-prerendered" data-context="server">
 sd_skip_if(input$P01_vota_municipio == "2" ~ "pag_fin_no_vota")
 sd_show_if(input$P08_intencion_voto == "88" ~ "P08_otro_nombre")
+sd_show_if(input$P13_recordacion_concejal != "0" ~ "P13B_gestion_concejal")
 
+# 1. Guardar cuadrante territorial automáticamente
 observe({
-  if (!is.null(input$gps_lat)) sd_store_value(input$gps_lat, "gps_lat")
-  if (!is.null(input$gps_lon)) sd_store_value(input$gps_lon, "gps_lon")
+  req(input$P02_sector_residencia)
+  z <- territorios$zona_cuadrante[match(input$P02_sector_residencia, territorios$barrio_vereda)]
+  sd_store_value(ifelse(is.na(z), "Sin clasificar", z), "zona_cuadrante")
 })
 
+# 2. Auditoría GPS con geocerca municipal (distancia Haversine en km)
+observe({
+  lat <- input$gps_lat
+  lon <- input$gps_lon
+  if (!is.null(lat) && !is.null(lon) && !is.na(lat) && !is.na(lon)) {
+    sd_store_value(lat, "gps_lat")
+    sd_store_value(lon, "gps_lon")
+    dlat <- (lat - LAT_CENTRO) * pi / 180
+    dlon <- (lon - LON_CENTRO) * pi / 180
+    a <- sin(dlat / 2)^2 + cos(LAT_CENTRO * pi / 180) * cos(lat * pi / 180) * sin(dlon / 2)^2
+    dist_km <- round(6371 * 2 * asin(sqrt(a)), 2)
+    sd_store_value(dist_km, "gps_dist_centro_km")
+    sd_store_value(ifelse(dist_km <= RADIO_MAX_KM, "OK_EN_ZONA", "FUERA_DE_RADIO"), "gps_estado")
+  } else {
+    sd_store_value("SIN_GPS", "gps_estado")
+  }
+})
+
+# 3. Validación de token de encuestador (?enc=)
 observe({
   q <- parseQueryString(session$clientData$url_search)
-  sd_store_value(ifelse(is.null(q$enc), "web_organico", q$enc), "id_encuestador")
+  enc_raw <- ifelse(is.null(q$enc) || q$enc == "", "web_organico", q$enc)
+  enc_validado <- ifelse(enc_raw %in% c(enc_validos$id_encuestador, "web_organico"), enc_raw, paste0("NO_AUTORIZADO:", enc_raw))
+  sd_store_value(enc_validado, "id_encuestador")
+})
+
+# 4. Limitar selección de P14_problema_principal a máximo 2 prioridades
+observeEvent(input$P14_problema_principal, {
+  sel <- input$P14_problema_principal
+  if (length(sel) > 2) {
+    shiny::updateCheckboxGroupInput(session, "P14_problema_principal", selected = sel[1:2])
+    shiny::showNotification("Seleccione máximo 2 prioridades.", type = "warning", duration = 3)
+  }
 })
 
 db <- tryCatch({
@@ -731,7 +1107,9 @@ db <- tryCatch({
       SD_DBNAME = "postgres",
       SD_PORT = "5432",
       SD_USER = Sys.getenv("SUPABASE_USER", unset = "postgres.etotzfwjpuwacrgpcmya"),
-      SD_PASSWORD = Sys.getenv("SUPABASE_PASS")
+      SD_PASSWORD = Sys.getenv("SUPABASE_PASS"),
+      PGCONNECT_TIMEOUT = "8",
+      PGGSSENCMODE = "disable"
     )
     sd_db_connect(table = "respuestas_tolima")
   }
@@ -790,7 +1168,7 @@ ojs_define <- function(..., .session = shiny::getDefaultReactiveDomain()) {
 <!--/html_preserve-->
 <!--html_preserve-->
 <script type="application/shiny-prerendered" data-context="execution_dependencies">
-{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["packages"]}},"value":[{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["packages","version"]},"class":{"type":"character","attributes":{},"value":["data.frame"]},"row.names":{"type":"integer","attributes":{},"value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60]}},"value":[{"type":"character","attributes":{},"value":["base","bit","bit64","bslib","cachem","cli","compiler","crayon","datasets","digest","dplyr","evaluate","fastmap","fs","generics","glue","graphics","grDevices","hms","htmltools","htmlwidgets","httpuv","jquerylib","jsonlite","knitr","later","lifecycle","litedown","magrittr","markdown","memoise","methods","mime","miniUI","otel","parallel","pillar","pkgconfig","promises","R6","Rcpp","readr","rlang","rmarkdown","rstudioapi","sass","shiny","shinyWidgets","stats","surveydown","tibble","tidyselect","tools","tzdb","utils","vctrs","vroom","xfun","xtable","yaml"]},{"type":"character","attributes":{},"value":["4.6.2","4.6.0","4.8.6","0.12.0","1.1.0","3.6.6","4.6.2","1.5.3","4.6.2","0.6.39","1.2.1","1.0.5","1.2.0","2.1.0","0.1.4","1.8.1","4.6.2","4.6.2","1.1.4","0.5.9","1.6.4","1.6.17","0.1.4","2.0.0","1.52","1.4.8","1.0.5","1.0","2.0.5","2.1","2.0.1","4.6.2","0.13","0.1.2","0.3.0","4.6.2","1.11.1","2.0.3","1.5.0","2.6.1","1.1.2","2.2.0","1.3.0","2.32","0.19.0","0.5.0","1.15.0","0.9.1","4.6.2","1.4.0","3.3.1","1.2.1","4.6.2","0.5.0","4.6.2","0.7.3","1.7.1","0.62","1.8-8","2.3.12"]}]}]}
+{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["packages"]}},"value":[{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["packages","version"]},"class":{"type":"character","attributes":{},"value":["data.frame"]},"row.names":{"type":"integer","attributes":{},"value":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61]}},"value":[{"type":"character","attributes":{},"value":["base","bit","bit64","bslib","cachem","cli","compiler","crayon","datasets","digest","dplyr","evaluate","fastmap","fs","generics","glue","graphics","grDevices","hms","htmltools","htmlwidgets","httpuv","jquerylib","jsonlite","knitr","later","lifecycle","litedown","magrittr","markdown","memoise","methods","mime","miniUI","otel","parallel","pillar","pkgconfig","promises","R6","Rcpp","readr","rlang","rmarkdown","rstudioapi","sass","shiny","shinyWidgets","stats","surveydown","tibble","tidyselect","tools","tzdb","utils","vctrs","vroom","withr","xfun","xtable","yaml"]},{"type":"character","attributes":{},"value":["4.6.2","4.6.0","4.8.6","0.12.0","1.1.0","3.6.6","4.6.2","1.5.3","4.6.2","0.6.39","1.2.1","1.0.5","1.2.0","2.1.0","0.1.4","1.8.1","4.6.2","4.6.2","1.1.4","0.5.9","1.6.4","1.6.17","0.1.4","2.0.0","1.52","1.4.8","1.0.5","1.0","2.0.5","2.1","2.0.1","4.6.2","0.13","0.1.2","0.3.0","4.6.2","1.11.1","2.0.3","1.5.0","2.6.1","1.1.2","2.2.0","1.3.0","2.32","0.19.0","0.5.0","1.15.0","0.9.1","4.6.2","1.4.0","3.3.1","1.2.1","4.6.2","0.5.0","4.6.2","0.7.3","1.7.1","3.0.3","0.62","1.8-8","2.3.12"]}]}]}
 </script>
 <!--/html_preserve-->
 

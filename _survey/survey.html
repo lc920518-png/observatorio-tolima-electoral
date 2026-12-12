@@ -503,6 +503,12 @@ Paso 2 de 4 • Escenario Electoral
 </div>
 <div class="radio">
 <label>
+<input type="radio" name="P08_intencion_voto" value="ALC_05">
+<span><div class="card-cand"><img src="www/pilar_rojas.jpeg"><span>Pilar Rojas</span></div></span>
+</label>
+</div>
+<div class="radio">
+<label>
 <input type="radio" name="P08_intencion_voto" value="ALC_01">
 <span><div class="card-cand"><img src="www/camilo_salas.jpeg"><span>Camilo Salas</span></div></span>
 </label>
@@ -511,12 +517,6 @@ Paso 2 de 4 • Escenario Electoral
 <label>
 <input type="radio" name="P08_intencion_voto" value="ALC_02">
 <span><div class="card-cand"><img src="www/gentil_gomez.jpeg"><span>Gentil Gómez</span></div></span>
-</label>
-</div>
-<div class="radio">
-<label>
-<input type="radio" name="P08_intencion_voto" value="ALC_05">
-<span><div class="card-cand"><img src="www/pilar_rojas.jpeg"><span>Pilar Rojas</span></div></span>
 </label>
 </div>
 <div class="radio">
@@ -698,6 +698,35 @@ NS/NR
 <option value="conc_12">Camilo Salas</option>
 <option value="conc_13">Camilo Arias</option></select>
 <script type="application/json" data-for="P13_recordacion_concejal">{"plugins":["selectize-plugin-a11y"]}</script>
+</div>
+</div>
+<span class="hidden-asterisk">*</span>
+</div>
+</div>
+<div class="cell-output-display">
+<div id="container-P13B_gestion_concejal" data-question-id="P13B_gestion_concejal" class="question-container" style="width: 100%;" oninput="Shiny.setInputValue('P13B_gestion_concejal_interacted', true, {priority: 'event'});" onclick="Shiny.setInputValue('P13B_gestion_concejal_interacted', true, {priority: 'event'});">
+<div id="P13B_gestion_concejal" class="form-group shiny-input-radiogroup shiny-input-container" role="radiogroup" aria-labelledby="P13B_gestion_concejal-label">
+<label class="control-label" id="P13B_gestion_concejal-label" for="P13B_gestion_concejal"><p>9a. ¿Cómo califica la gestión de ese concejal en su barrio o vereda?</p>
+</label>
+<div class="shiny-options-group">
+<div class="radio">
+<label>
+<input type="radio" name="P13B_gestion_concejal" value="1">
+<span>Buena</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="P13B_gestion_concejal" value="2">
+<span>Regular</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input type="radio" name="P13B_gestion_concejal" value="3">
+<span>Mala</span>
+</label>
+</div>
 </div>
 </div>
 <span class="hidden-asterisk">*</span>
@@ -1025,6 +1054,7 @@ foto_otro <- if (length(foto_otro) > 0) foto_otro[1] else "otro.jpeg"
 <script type="application/shiny-prerendered" data-context="server">
 sd_skip_if(input$P01_vota_municipio == "2" ~ "pag_fin_no_vota")
 sd_show_if(input$P08_intencion_voto == "88" ~ "P08_otro_nombre")
+sd_show_if(input$P13_recordacion_concejal != "0" ~ "P13B_gestion_concejal")
 
 # 1. Guardar cuadrante territorial automáticamente
 observe({
