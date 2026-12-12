@@ -1,16 +1,18 @@
 ---
 title: "Observatorio Ciudadano - Melgar, Tolima"
 format: html
-echo: false
-warning: false
+execute:
+  echo: false
+  warning: false
+  message: false
 server: shiny
 ---
 
 ```{r}
 #| context: setup
-library(surveydown)
-library(dplyr)
-library(readr)
+suppressPackageStartupMessages(library(surveydown))
+suppressPackageStartupMessages(library(dplyr))
+suppressPackageStartupMessages(library(readr))
 
 MUNICIPIO_ACTIVO <- "Melgar"
 territorios <- read_csv("config/territorios.csv", show_col_types = FALSE) |> filter(municipio == MUNICIPIO_ACTIVO)
