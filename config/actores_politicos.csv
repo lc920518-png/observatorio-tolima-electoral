@@ -1,17 +1,4 @@
 municipio,cargo,id_actor,nombre_mostrar,archivo_foto,activo
-Melgar,Concejo,conc_01,JOHN ANDERSSON PERILLA GUTIERREZ,fotos/conc_01.webp,1
-Melgar,Concejo,conc_02,ALEXANDER CUBILLOS LEAL,fotos/conc_02.webp,1
-Melgar,Concejo,conc_03,GUILLERMO ANTONIO CARDENAS RODRIGUEZ,fotos/conc_03.webp,1
-Melgar,Concejo,conc_04,KEVIN DARIO JARABA OYOLA,fotos/conc_04.webp,1
-Melgar,Concejo,conc_05,BLANCA JULIETH BEJARANO PERILLA,fotos/conc_05.webp,1
-Melgar,Concejo,conc_06,CAMILO ANDRES SALAS BARRETO,fotos/conc_06.webp,1
-Melgar,Concejo,conc_07,JORGE HERNANDO OLAYA ORDOÑEZ,fotos/conc_07.webp,1
-Melgar,Concejo,conc_08,JUAN CAMILO ARIAS RUBIO,fotos/conc_08.webp,1
-Melgar,Concejo,conc_09,CARLOS MAURICIO CALDERON BOTELLO,fotos/conc_09.webp,1
-Melgar,Concejo,conc_10,KARENH LISSETH SILVA DUARTE,fotos/conc_10.webp,1
-Melgar,Concejo,conc_11,OSCAR STEVEN ARIAS NAVARRO,fotos/conc_11.webp,1
-Melgar,Concejo,conc_12,MARCOLINO PALACIOS ESPITIA,fotos/conc_12.webp,1
-Melgar,Concejo,conc_13,ELIZABETH RINCON BETANCOURT,fotos/conc_13.webp,1
 Melgar,Alcaldia,ALC_01,Camilo Salas,camilo_salas.jpeg,1
 Melgar,Alcaldia,ALC_02,Gentil Gómez,gentil_gomez.jpeg,1
 Melgar,Alcaldia,ALC_03,Yolanda Pérez,yolanda_perez.jpeg,1
@@ -19,3 +6,16 @@ Melgar,Alcaldia,ALC_04,Agustín Manrique,agustin_manrique.jpeg,1
 Melgar,Alcaldia,ALC_05,Pilar Rojas,pilar_rojas.jpeg,1
 Melgar,Alcaldia,ALC_06,Wolfan Schellenbach,wolfgan_schellenbach.jpeg,1
 Melgar,Alcaldia,ALC_07,Edgar Rubiano,edgar_rubiano.jpeg,1
+Melgar,Concejo,conc_01,Kevin Jaraba,NA,1
+Melgar,Concejo,conc_02,Julieth Bejarano,NA,1
+Melgar,Concejo,conc_03,Karen Silva,NA,1
+Melgar,Concejo,conc_04,Alex Cubillos,NA,1
+Melgar,Concejo,conc_05,Mauricio Calderón,NA,1
+Melgar,Concejo,conc_06,Jorge Olaya,NA,1
+Melgar,Concejo,conc_07,Jhon Perilla,NA,1
+Melgar,Concejo,conc_08,William Barragán,NA,1
+Melgar,Concejo,conc_09,Bairon Andrés Rodríguez,NA,1
+Melgar,Concejo,conc_10,Mauricio Cárdenas,NA,1
+Melgar,Concejo,conc_11,Johan Sebastián Barbosa,NA,1
+Melgar,Concejo,conc_12,Camilo Salas,NA,1
+Melgar,Concejo,conc_13,Camilo Arias,NA,1
