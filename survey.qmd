@@ -285,18 +285,71 @@ sd_next(next_page = "pag_nbi", label = "Continuar a Caracterización del Hogar �
 :::
 
 ::: {#pag_nbi .sd-page}
-<div class="paso-indicador">Paso 4 de 4 • Módulo Socioeconómico DANE</div>
-### Condiciones de Vivienda y Hogar
+<div class="paso-indicador">Paso 4 de 4 • Agenda Sectorial y Perfil</div>
+### Prioridades del Municipio y Perfil del Votante
 ```{r}
-sd_question(id = "P14_nbi_vivienda", type = "mc", label = "10. Material predominante de pisos y paredes de su vivienda:", option = c("Baldosa/cemento y bloque/ladrillo" = "0", "Pisos en tierra o paredes en tabla/zinc" = "1"))
-sd_question(id = "P15_nbi_servicios", type = "mc_multiple", label = "11. Servicios con los que cuenta su vivienda:", option = c("Acueducto" = "acueducto", "Alcantarillado/pozo séptico" = "alcantarillado", "Energía" = "energia", "Basuras" = "basuras"))
-sd_question(id = "P16A_personas", type = "numeric", label = "12. ¿Cuántas personas viven en este hogar?")
-sd_question(id = "P16B_cuartos", type = "numeric", label = "13. ¿Cuántos cuartos usan para dormir?")
-sd_question(id = "P18A_ocupados", type = "numeric", label = "14. ¿Cuántas personas del hogar trabajan?")
-sd_question(id = "P18B_educacion_jefe", type = "mc", label = "15. Nivel educativo máximo del jefe(a) de hogar:", option = c("Ninguno o primaria incompleta" = "1", "Primaria completa o bachillerato" = "2", "Técnico o universitario" = "3"))
-sd_question(id = "P17_nbi_inasistencia", type = "mc", label = "16. ¿Hay niños entre 6 y 12 años en el hogar que NO asistan al colegio?", option = c("No" = "0", "Sí" = "1"))
-sd_question(id = "P19_sexo", type = "mc", label = "17. Sexo:", option = c("Hombre" = "1", "Mujer" = "2"))
-sd_question(id = "P20_edad", type = "numeric", label = "18. Edad cumplida:")
+sd_question(
+  id = "P14_problema_principal",
+  type = "mc_multiple",
+  label = "10. De los siguientes temas, ¿cuáles son los 2 MÁS URGENTES que debe atender el próximo Alcalde? (Seleccione máximo 2):",
+  option = c(
+    "Empleabilidad y reactivación económica" = "empleabilidad",
+    "Seguridad y convivencia ciudadana" = "seguridad",
+    "Servicios públicos (agua, alcantarillado, basuras)" = "servicios_publicos",
+    "Salud y atención hospitalaria" = "salud",
+    "Educación y oportunidades para jóvenes" = "educacion",
+    "Infraestructura vial y espacio público" = "infraestructura"
+  )
+)
+sd_question(
+  id = "P15_falla_sector",
+  type = "mc",
+  label = "11. Pensando específicamente en su barrio o vereda, ¿qué necesita intervención más rápida?",
+  option = c(
+    "Seguridad, presencia policial y alumbrado" = "seguridad_barrio",
+    "Arreglo de vías, calles o caminos veredales" = "vias_barrio",
+    "Continuidad de agua, alcantarillado o aseo" = "servicios_barrio",
+    "Acceso a puestos de salud o atención médica" = "salud_barrio",
+    "Apoyo al empleo, comercio o turismo local" = "empleo_barrio",
+    "Infraestructura educativa o deportiva" = "educacion_barrio"
+  )
+)
+sd_question(
+  id = "P16_estrato",
+  type = "mc",
+  label = "12. ¿Cuál es el estrato socioeconómico que figura en el recibo de energía de su vivienda?",
+  option = c(
+    "Estrato 1" = "1",
+    "Estrato 2" = "2",
+    "Estrato 3" = "3",
+    "Estrato 4 o más" = "4",
+    "Zona rural / Sin estrato" = "rural"
+  )
+)
+sd_question(
+  id = "P17_ocupacion",
+  type = "mc",
+  label = "13. ¿Cuál es su ocupación principal actualmente?",
+  option = c(
+    "Empleado(a) formal" = "empleado",
+    "Independiente / comerciante" = "independiente",
+    "Trabajo informal / por días" = "informal",
+    "Pensionado(a)" = "pensionado",
+    "Hogar / Estudiante / Buscando empleo" = "hogar_est_desemp"
+  )
+)
+sd_question(id = "P18_sexo", type = "mc", label = "14. Sexo:", option = c("Hombre" = "1", "Mujer" = "2"))
+sd_question(
+  id = "P19_rango_edad",
+  type = "mc",
+  label = "15. Rango de edad:",
+  option = c(
+    "18 a 25 años" = "18_25",
+    "26 a 40 años" = "26_40",
+    "41 a 59 años" = "41_59",
+    "60 años o más" = "60_mas"
+  )
+)
 sd_next(next_page = "pag_fin", label = "✓ Finalizar y Enviar Encuesta")
 ```
 :::
@@ -349,24 +402,13 @@ observe({
   sd_store_value(enc_validado, "id_encuestador")
 })
 
-# 4. Cálculo automático de Necesidades Básicas Insatisfechas (NBI DANE)
-observe({
-  c1_vivienda <- ifelse(!is.null(input$P14_nbi_vivienda) && input$P14_nbi_vivienda == "1", 1, 0)
-  serv <- input$P15_nbi_servicios
-  c2_servicios <- ifelse(!is.null(serv) && (!("acueducto" %in% serv) || !("alcantarillado" %in% serv)), 1, 0)
-  pers <- as.numeric(input$P16A_personas)
-  cuart <- as.numeric(input$P16B_cuartos)
-  c3_hacinamiento <- ifelse(!is.na(pers) && !is.na(cuart) && cuart > 0 && (pers / cuart) > 3, 1, 0)
-  ocup <- as.numeric(input$P18A_ocupados)
-  educ <- input$P18B_educacion_jefe
-  c4_dependencia <- ifelse(!is.na(pers) && !is.na(ocup) && !is.null(educ) && educ == "1" && (pers / max(ocup, 1)) > 3, 1, 0)
-  c5_inasistencia <- ifelse(!is.null(input$P17_nbi_inasistencia) && input$P17_nbi_inasistencia == "1", 1, 0)
-
-  total_nbi <- c1_vivienda + c2_servicios + c3_hacinamiento + c4_dependencia + c5_inasistencia
-  cat_nbi <- ifelse(total_nbi == 0, "Sin NBI", ifelse(total_nbi == 1, "NBI Simple", "Miseria NBI"))
-
-  sd_store_value(total_nbi, "nbi_criterios_count")
-  sd_store_value(cat_nbi, "clasificacion_nbi")
+# 4. Limitar selección de P14_problema_principal a máximo 2 prioridades
+observeEvent(input$P14_problema_principal, {
+  sel <- input$P14_problema_principal
+  if (length(sel) > 2) {
+    shiny::updateCheckboxGroupInput(session, "P14_problema_principal", selected = sel[1:2])
+    shiny::showNotification("Seleccione máximo 2 prioridades.", type = "warning", duration = 3)
+  }
 })
 
 db <- tryCatch({
